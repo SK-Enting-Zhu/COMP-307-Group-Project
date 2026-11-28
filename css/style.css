@@ -8,12 +8,13 @@
 body {
 	margin: 0;
 	font-family: Arial, sans-serif;
-	font-size: 20px;
 	color: black;
 }
 
-/* nav bar at the top of the logged in pages */
+/* nav bar at the top of the logged in pages
+	bigger text than the rest of the page - same size as on For You, My Clubs and Create Club */
 .nav {
+	font-size: 20px;
 	display: flex;
 	align-items: center;
 	flex-wrap: wrap;
@@ -33,21 +34,27 @@ body {
 	font-size: 24px;
 }
 
-/* profile picture goes on the right side */
+/* profile picture goes on the right side
+	a bit bigger than the pictures in the page */
 .nav .pfp {
 	margin-left: auto;
+	width: 40px;
+	height: 40px;
+	line-height: 38px;
+	font-size: 16px;
 }
 
 /* round picture of a user */
 .pfp {
+	display: inline-block;
 	flex-shrink: 0;
-	width: 40px;
-	height: 40px;
-	line-height: 38px;
+	width: 36px;
+	height: 36px;
+	line-height: 34px;
 	border: 1px solid #999999;
 	border-radius: 50%;
 	text-align: center;
-	font-size: 16px;
+	font-size: 12px;
 	font-weight: normal;
 	color: black;
 	object-fit: cover;

@@ -6,26 +6,40 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>McClub - Feed</title>
 		<link rel="stylesheet" href="css/style.css">
+		<link rel="stylesheet" href="css/club.css">
 		<link rel="stylesheet" href="css/feed.css">
 	</head>
 	<body>
-		<!-- nav bar of the logged in pages -->
+		<!-- nav bar of the logged in pages, the same for all of them -->
+		<!-- styling applied: .nav, .nav a -->
 		<div class="nav">
-			<a class="logo" href="myclubs.html">McClub</a>
-			<a href="foryou.html">For You</a>
-			<a href="myclubs.html">My Clubs</a>
-			<a href="createclub.html">Create Club</a>
+			<!-- styling applied: .nav .logo  -->
+			<a class="logo" href="myclubs.php">McClub</a>
+			<a href="foryou.php">For You</a>
+			<a href="myclubs.php">My Clubs</a>
+			<a href="createclub.php">Create Club</a>
+
+			<!-- styling applied: .nav .pfp, .pfp  -->
 			<a class="pfp" href="profile.html">pfp</a>
 		</div>
+
+		<!-- Main content, differs for each page -->
+		<!-- styling applied: .page -->
 		<div class="page">
-			<!-- club image, name, tags, president and member count goes here -->
+			<!-- club header - showHeader() in club.js puts the image, name, tags, president and member count here -->
 			<div id="clubHeader"></div>
+
+			<!-- The four tabs: About, Feed, Events and Members -->
+			<!-- styling applied: .tabs, .tabs a -->
 			<div class="tabs">
 				<a id="aboutTab">About</a>
+				<!-- styling applied: .tabs a.active -->
 				<a id="feedTab" class="active">Feed</a>
 				<a id="eventsTab">Events</a>
 				<a id="membersTab">Members</a>
 			</div>
+
+			<!-- styling applied: .feed, imma just stop commenting all the stylings-->
 			<div class="feed">
 				<div class="posts">
 					<!-- box to write an announcement - only shown to execs -->
@@ -43,7 +57,10 @@
 			</div>
 		</div>
 		<div id="message"></div>
+
+		<!-- Calls js scripts -->
 		<script src="js/common.js"></script>
+		<script src="js/club.js"></script>
 		<script src="js/feed.js"></script>
 	</body>
 </html>

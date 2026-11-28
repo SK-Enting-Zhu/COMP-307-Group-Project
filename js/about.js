@@ -1,7 +1,14 @@
 // Yvan Yin - 261238020
-// About tab of a club page - description, upcoming events, Join / Leave, and Edit / Delete for execs
+// changes made by Yu Fei Dong - 261239680
+// took out the Leave club and Edit club buttons - they are in the header now
+// the edit form opens by itself when coming from Manage (manage=1)
+// About tab of a club page - description, upcoming events, Join, the edit form for execs and Delete for the president
+// Leave club and Manage are in the header (club.js)
 // needs common.js, club.js and clubform.js first
 // texts coming from the server already went through htmlspecialchars
+
+// true when the page was opened by the Manage button of the header (about.html?club=3&manage=1)
+var manage = new URLSearchParams(window.location.search).get("manage") == "1";
 
 // builds the About tab with the info that showHeader() got
 function showAbout(data) {
@@ -27,14 +34,18 @@ function showAbout(data) {
 	show("contact", data.contact != "");
 	document.getElementById("contact").href = "mailto:" + data.contact;
 	show("join", !member);
-	show("leave", member && !data.president);
-	show("edit", data.role == "exec");
 	show("delete", data.president);
 
 	// Feed, Events and Members are only for people in the club
 	show("feedTab", member);
 	show("eventsTab", member);
 	show("membersTab", member);
+
+	// Manage opens the edit form - only once so it doesnt come back after a save
+	if (manage && data.role == "exec") {
+		manage = false;
+		openForm();
+	}
 }
 
 // shows or hides an element of the page
@@ -52,15 +63,6 @@ function join() {
 	send("php/members.php", "action=join", function(data) {
 		showHeader(showAbout);
 	});
-}
-
-function leave() {
-	if (confirm("Leave this club?")) {
-		send("php/members.php", "action=leave", function(data) {
-			closeForm();
-			showHeader(showAbout);
-		});
-	}
 }
 
 // shows the form filled with the club so an exec can change it

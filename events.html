@@ -6,19 +6,20 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>McClub - Events</title>
 		<link rel="stylesheet" href="css/style.css">
+		<link rel="stylesheet" href="css/club.css">
 		<link rel="stylesheet" href="css/events.css">
 	</head>
 	<body>
 		<!-- nav bar of the logged in pages -->
 		<div class="nav">
-			<a class="logo" href="myclubs.html">McClub</a>
-			<a href="foryou.html">For You</a>
-			<a href="myclubs.html">My Clubs</a>
-			<a href="createclub.html">Create Club</a>
+			<a class="logo" href="myclubs.php">McClub</a>
+			<a href="foryou.php">For You</a>
+			<a href="myclubs.php">My Clubs</a>
+			<a href="createclub.php">Create Club</a>
 			<a class="pfp" href="profile.html">pfp</a>
 		</div>
 		<div class="page">
-			<!-- club image, name, tags, president and member count goes here -->
+			<!-- club header - showHeader() in club.js puts the image, name, tags, president and member count here -->
 			<div id="clubHeader"></div>
 			<div class="tabs">
 				<a id="aboutTab">About</a>
@@ -46,6 +47,7 @@
 		</div>
 		<div id="message"></div>
 		<script src="js/common.js"></script>
+		<script src="js/club.js"></script>
 		<script src="js/events.js"></script>
 	</body>
 </html>

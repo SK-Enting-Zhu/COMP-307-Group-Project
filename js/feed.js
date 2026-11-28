@@ -29,6 +29,7 @@ function loadFeed() {
 	});
 }
 
+
 // HTML of one announcement with its comments
 function postHtml(p, exec) {
 	var html = '<div class="post box"><div class="postTop">' + pfp(p) +
@@ -149,5 +150,6 @@ function loadUpcoming() {
 }
 
 // runs when the page opens
+// the club header loads first then the rest of the page
 setTabs();
-loadUpcoming();
+showHeader(loadUpcoming);

@@ -16,15 +16,17 @@ I started my part (feed and events) before anything else was pushed, so I had to
 
 ## Database
 
-It's MySQL. Locally (XAMPP) make a database called `mcclub` in phpMyAdmin, then import `sql/shared.sql` and after that `sql/feed_events.sql`.
+It's MySQL. Locally (XAMPP) make a database called `mcclub` in phpMyAdmin, then import `sql/shared.sql` first and after that `sql/club.sql` and `sql/feed_events.sql`.
 
 `php/db.php` does the connection, so in your php just put `require "db.php";` at the top and use `$conn`. It has the XAMPP login (root, no password). On the school server it picks up the real login from a file that isn't in the repo, so nobody has to edit `db.php` over there and the password stays off github.
 
 The tables I figured we all need are in `shared.sql`. I only put the columns I saw in the wireframe, so add yours:
 
-- `users`: id, full_name, username, email, password, bio, photo, ticket
-- `clubs`: id, name, description, image, president_id
+- `users`: id, full_name, username, email, password, tags, bio, photo, ticket
+- `clubs`: id, name, description, tags, image, president_id
 - `members`: club_id, user_id, role, joined
+
+`tags` is one string like `Music,Chess,Film`, same for users and clubs.
 
 There are two roles, `member` and `exec`. The president is the user in `clubs.president_id` and they're also an `exec` in `members`, so whoever creates a club should get added to `members` as `exec`.
 
@@ -34,18 +36,36 @@ I went with the ticket method from class. Logging in saves a random ticket in `u
 
 - `php/check.php` has `getUser($conn)` which gives you the logged in user (or stops with a "login" error), and `getRole($conn, $userId, $clubId)` which gives `member`, `exec`, or an empty string if they're not in the club.
 - in `js/common.js`, `send(url, data, done)` does the POST and adds the ticket for you. If the user isn't logged in it sends them to `login.html`.
+- the For You, My Clubs and Create Club pages read the ticket from a cookie called `ticket` instead, so the login page has to save it in both places (localStorage and the cookie).
 
 ## Page names
 
-My links assume these names, so let's either use them or tell me what yours are:
+These are the names in the repo now, my links use them:
 
-`login.html`, `foryou.html`, `myclubs.html`, `createclub.html`, `profile.html`, and for a club `about.html`, `feed.html`, `events.html`, `members.html`.
+`foryou.php`, `myclubs.php`, `createclub.php`, `profile.html`, and for a club `about.html`, `feed.html`, `events.html`, `members.html`.
+
+`login.html` isn't there yet, that's the name `send()` goes to when the user isn't logged in.
 
 The club pages take the club id in the URL, like `feed.html?club=3`.
 
+## Club header
+
+The part at the top of a club page. It's `showHeader` in `js/club.js` and it's the same one on all four tabs. I put it back to how the wireframe has it: small image, name, tags, president, member count, and the Leave club and Manage buttons on the right. The big banner and the four boxes are gone.
+
+Yvan, I had to change a few of your files for this (`js/club.js`, `css/club.css`, `about.html`, `js/about.js`, `php/members.php`). Each one has a "changes made by" line under your name saying what I touched:
+
+- Leave club is in the header now, so I took the Leave club button off the about tab. After leaving you land on `myclubs.php`.
+- Manage only shows for execs and opens your edit form on the about tab, so I took the Edit club button off too.
+- leaving a club or getting removed from it also deletes your RSVPs for that club's events, otherwise the "interested" count stays wrong.
+- founded and requirement don't show anywhere anymore since the boxes are gone. The requirement field is still in the edit form.
+
+## Text size
+
+`style.css` had `font-size: 20px` on the whole page, which made the club pages way bigger than the wireframe. I moved it to the nav bar only, so the nav still matches for you, my clubs and create club, and everything under it is back to the normal size.
+
 ## Feed and events (Yu Fei)
 
-These are `feed.html` and `events.html`. For now each one has its own copy of the nav bar and the tabs, plus an empty `<div id="clubHeader">` where the club header is supposed to go.
+These are `feed.html` and `events.html`. For now each one has its own copy of the nav bar and the tabs.
 
 Execs can post, edit and delete announcements and events. Everyone in the club can comment and RSVP. The Google Maps part (our external API) is on the events tab, and the key is at the top of `js/events.js`.
 

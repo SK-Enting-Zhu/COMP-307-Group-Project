@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <!-- Yvan Yin - 261238020 -->
+<!-- changes made by Yu Fei Dong - 261239680 - took out the Leave club and Edit club buttons (they are in the header now) -->
 <html lang="en">
 	<head>
 		<meta charset="UTF-8">
@@ -18,7 +19,7 @@
 			<a class="pfp" href="profile.php">pfp</a>
 		</div>
 		<div class="page">
-			<!-- club.js puts the banner, name, tags, president... here -->
+			<!-- club.js puts the image, name, tags, president... here -->
 			<div id="clubHeader"></div>
 			<div class="tabs">
 				<a id="aboutTab" class="active">About</a>
@@ -36,8 +37,6 @@
 					<div class="buttons">
 						<a class="button" id="contact">Contact</a>
 						<button id="join" onclick="join()">Join club</button>
-						<button id="leave" class="light" onclick="leave()">Leave club</button>
-						<button id="edit" class="light" onclick="openForm()">Edit club</button>
 						<button id="delete" class="light" onclick="deleteClub()">Delete club</button>
 					</div>
 				</div>
