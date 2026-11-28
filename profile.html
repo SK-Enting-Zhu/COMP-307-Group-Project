@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- Yvan Yin - 261238020 -->
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>McClub - Profile</title>
+		<link rel="stylesheet" href="css/style.css">
+		<link rel="stylesheet" href="css/club.css">
+	</head>
+	<body>
+		<!-- nav bar of the logged in pages -->
+		<div class="nav">
+			<a class="logo" href="myclubs.php">McClub</a>
+			<a href="foryou.php">For You</a>
+			<a href="myclubs.php">My Clubs</a>
+			<a href="createclub.php">Create Club</a>
+			<a class="pfp" href="profile.html">pfp</a>
+		</div>
+		<div class="page">
+			<h1 class="clubName">Your profile</h1>
+			<!-- profile.js fills the form, it stays disabled until then so nothing empty gets saved -->
+			<form class="box clubForm" onsubmit="return saveProfile()">
+				<fieldset id="fields" disabled>
+					<span class="time" id="username"></span>
+					<label for="fullName">Name</label>
+					<input type="text" id="fullName" maxlength="100">
+					<label>Your interests</label>
+					<!-- clubform.js puts one checkbox per tag here -->
+					<div id="tagChoices" class="tagChoices"></div>
+					<button type="submit">Save changes</button>
+					<span class="time" id="saved"></span>
+				</fieldset>
+			</form>
+			<p><button class="light" onclick="logout()">Log out</button></p>
+		</div>
+		<div id="message"></div>
+		<script src="js/common.js"></script>
+		<script src="js/clubform.js"></script>
+		<script src="js/profile.js"></script>
+	</body>
+</html>

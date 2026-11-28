@@ -236,3 +236,17 @@ a.button {
 		margin-right: 10px;
 	}
 }
+
+/* ---------- Profile page ---------- */
+
+/* the fieldset is only there to disable the form while it loads, it has no look of its own */
+.clubForm fieldset {
+	border: none;
+	margin: 0;
+	padding: 0;
+	min-width: 0;
+}
+
+.clubForm fieldset .tagChoices {
+	margin-bottom: 12px;
+}
