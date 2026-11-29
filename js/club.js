@@ -24,6 +24,12 @@ function decode(text) {
 function showHeader(done) {
 	send("php/club.php", "action=info", function(data) {
 		clubInfo = data;
+		// the profile circle of the nav bar shows the first letter of the username (like the php pages)
+		// only on the pages that have id="navPfp" (About and Members)
+		var pfp = document.getElementById("navPfp");
+		if (pfp) {
+			pfp.innerHTML = data.me;
+		}
 		// the picture of the club (from Create Club) - a grey box like the wireframe if there is none
 		var html = '<div class="clubImage"></div>';
 		if (data.image != "") {

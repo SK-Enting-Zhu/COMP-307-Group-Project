@@ -192,3 +192,18 @@
 .clubForm fieldset .tagChoices {
 	margin-bottom: 12px;
 }
+
+/* ---------- profile circle of the nav bar (About, Members and Profile) ---------- */
+
+/* like the wireframe: white circle with a thin black border and a black letter
+	(style.css makes the nav links grey and bold) */
+#navPfp {
+	width: 44px;
+	height: 44px;
+	line-height: 42px;
+	border-color: black;
+	background-color: white;
+	color: black;
+	font-size: 18px;
+	font-weight: normal;
+}
