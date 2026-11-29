@@ -50,8 +50,8 @@ else if ($action == "save") {
 	if ($name == "") {
 		stop("Please fill in your name.");
 	}
-	// mb_strlen counts characters like the browser (maxlength) and MySQL (VARCHAR) do
-	if (mb_strlen($name) > 100) {
+	// strlen counts bytes (mbstring is not on the school server), so a letter with an accent counts as 2
+	if (strlen($name) > 100) {
 		stop("Your name is too long.");
 	}
 	// only the tags of the list are kept - no tag at all is fine
