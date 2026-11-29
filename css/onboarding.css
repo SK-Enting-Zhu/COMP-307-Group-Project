@@ -5,11 +5,11 @@
     display: flex;
     align-items: center;
     padding: 10px 30px;
-    height: 72px;
+    height: 64px;
 }
 
 #logo {
-    color: black;
+    color: #ed1b2f;
     font-size: 24px;
     font-weight: bold;
     text-decoration: none;
@@ -40,7 +40,7 @@
 
 hr {
     border: none;
-    border-top: 1px solid black;
+    border-top: 1px solid #999999;
     margin: 0;
 }
 
@@ -90,12 +90,11 @@ hr {
     color: black;
 }
 
-/* grey box until we have a picture */
 .intro-img {
     width: 50%;
     height: 250px;
     border-radius: 10px;
-    background-color: #d9d9d9;
+    object-fit: cover;
 }
 
 .features-section {
@@ -104,11 +103,10 @@ hr {
 }
 
 .feature {
-    border: solid 6px;
+    border: solid 1px;
     margin: 10px;
     padding: 10px 16px;
     border-radius: 10px;
-    border-width: 1px;
     flex: 1;
 }
 
@@ -119,13 +117,20 @@ hr {
     gap: 16px;
 }
 
-/* grey square in a card - flex-shrink 0 stops a long title from squishing it */
 .feature-img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 64px;
     height: 64px;
     flex-shrink: 0;
     border-radius: 8px;
     background-color: #d9d9d9;
+}
+
+.feature-img img {
+    width: 36px;
+    height: 36px;
 }
 
 .feature-title {
@@ -149,7 +154,6 @@ hr {
     border: solid 1px;
     margin: 50px auto;
     padding: 16px 20px;
-    align-items: center;
     max-width: 400px;
     border-radius: 8px;
     font-size: 16px;
@@ -201,7 +205,6 @@ hr {
     border: solid 1px;
     margin: 50px auto;
     padding: 16px 20px;
-    align-items: center;
     max-width: 600px;
     border-radius: 8px;
     font-size: 16px;
