@@ -1,6 +1,17 @@
 <?php 
 // Stephen Chen 261233356
 
+require "php/db.php";
+require "php/check.php";
+$user = requireLogin($conn);
+$userId = $user["id"];
+$username = $user["username"];
+$userTags = $user["tags"];
+
+//////////////////////////////////////////////////////////////
+
+/*
+
 $conn = new mysqli("localhost", "root", "", "mcclub_db");
 
 if ($conn->connect_error) {
@@ -29,6 +40,8 @@ $row = $result->fetch_assoc();
 $userId = $row["id"];
 $username = $row["username"];
 $userTags = $row["tags"];
+
+*/
 
 //////////////////////////////////////////////////////////////
 
