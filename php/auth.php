@@ -23,10 +23,11 @@ function giveTicket($conn, $userId) {
     $stmt->bind_param("ssi", $ticket, $expiry_date, $userId);
     $stmt->execute();
 
+    // server nginx does https part and tells php with X-Forwarded-Proto
     setcookie("ticket", $ticket, [
         "expires" => time() + $week,
         "path" => "/",
-        "secure" => !empty($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] != "off", 
+        "secure" => ($_SERVER["HTTP_X_FORWARDED_PROTO"] ?? "") == "https", 
         "httponly" => true,
         "samesite" => "Lax"
     ]);
@@ -50,7 +51,7 @@ if ($action == "signup") {
         stop("Please enter a valid name");
     }
 
-    if (mb_strlen($fullName) > 100) {
+    if (strlen($fullName) > 100) {
         stop("Name is too long. 100 chars max");
     }
 
