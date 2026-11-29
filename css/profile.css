@@ -1,0 +1,183 @@
+/* Yvan Yin - 261238020 */
+/* Profile page - like the Profile Page of the wireframe
+	profile circle on the left, the form on the right, the buttons at the bottom */
+
+.profileTitle {
+	font-size: 24px;
+	margin: 10px 0 20px 0;
+}
+
+.profile {
+	display: flex;
+	align-items: flex-start;
+	gap: 40px;
+}
+
+/* ---------- profile circle ---------- */
+
+.photoSide {
+	flex-shrink: 0;
+}
+
+/* big round circle with the first letter - same look as the small one of the nav bar */
+.bigPfp {
+	width: 140px;
+	height: 140px;
+	line-height: 138px;
+	border: 1px solid black;
+	border-radius: 50%;
+	text-align: center;
+	font-size: 48px;
+}
+
+/* grey text button - Delete account */
+button.link {
+	background: none;
+	border: none;
+	padding: 0;
+	color: #888888;
+	font-size: 14px;
+	cursor: pointer;
+}
+
+button.link:hover {
+	text-decoration: underline;
+}
+
+/* ---------- form ---------- */
+
+.profileForm {
+	flex: 1;
+	min-width: 0;
+}
+
+.profileForm fieldset {
+	border: none;
+	margin: 0;
+	padding: 0;
+	min-width: 0;
+}
+
+/* Full name and Username side by side */
+.twoFields {
+	display: flex;
+	gap: 25px;
+}
+
+.twoFields > div {
+	flex: 1;
+	min-width: 0;
+}
+
+.profileForm label, .profileForm .label {
+	display: block;
+	font-size: 16px;
+	margin: 14px 0 4px 0;
+}
+
+.profileForm input[type=text], .profileForm input[type=email], .profileForm textarea {
+	width: 100%;
+	padding: 10px;
+	border: 1px solid #999999;
+	border-radius: 4px;
+	font-family: Arial, sans-serif;
+	font-size: 16px;
+}
+
+.profileForm textarea {
+	display: block;
+	height: 90px;
+	resize: vertical;
+}
+
+/* the @ stays in front of the username like in the wireframe */
+.at {
+	display: flex;
+	align-items: center;
+	border: 1px solid #999999;
+	border-radius: 4px;
+	padding-left: 10px;
+}
+
+.at:focus-within {
+	outline: 2px solid black;
+}
+
+.profileForm .at input[type=text] {
+	border: none;
+	padding-left: 1px;
+	outline: none;
+}
+
+/* ---------- interests ---------- */
+
+/* each tag is a round label, the chosen ones are black
+	the checkbox is still there (for the keyboard and screen readers) but cant be seen */
+#tagChoices label {
+	display: inline-block;
+	position: relative;
+	margin: 0 8px 8px 0;
+	padding: 3px 14px;
+	border: 1px solid #bbbbbb;
+	border-radius: 14px;
+	color: #888888;
+	font-size: 15px;
+	white-space: nowrap;
+	cursor: pointer;
+	user-select: none;
+}
+
+#tagChoices input {
+	position: absolute;
+	opacity: 0;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+}
+
+#tagChoices label:has(input:checked) {
+	border-color: black;
+	background-color: black;
+	color: white;
+}
+
+#tagChoices label:has(input:focus-visible) {
+	outline: 2px solid #ed1b2f;
+	outline-offset: 2px;
+}
+
+/* ---------- buttons ---------- */
+
+/* Save changes and Log out on the left, Delete account on the right */
+.profileButtons {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 30px;
+}
+
+.profileButtons button[type=submit], .profileButtons button.light {
+	padding: 10px 14px;
+	font-size: 16px;
+}
+
+.deleteAccount {
+	margin-left: auto;
+}
+
+/* phone: the profile circle goes above the form and the two fields go one under the other */
+@media (max-width: 600px) {
+	.profile {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 20px;
+	}
+	.photoSide {
+		align-self: center;
+	}
+	.twoFields {
+		flex-direction: column;
+		gap: 0;
+	}
+}
