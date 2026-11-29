@@ -9,7 +9,7 @@
 
 
 /* 
-changed
+removed by Enting
 
 // login check for the php scripts of the private pages
 // the browser sends the ticket it got at login with every request (POST field "ticket")
@@ -26,7 +26,7 @@ function stop($error) {
 
 /*
 
-changed 
+removed by by Enting
 
 // returns the row of the logged in user
 // if the ticket is missing or wrong it ends the script with the error "login"
