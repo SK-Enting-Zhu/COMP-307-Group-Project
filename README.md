@@ -16,13 +16,13 @@ I started my part (feed and events) before anything else was pushed, so I had to
 
 ## Database
 
-It's MySQL. Locally (XAMPP) make a database called `mcclub` in phpMyAdmin, then import `sql/shared.sql` first and after that `sql/club.sql` and `sql/feed_events.sql`.
+It's MySQL. Locally (XAMPP) make a database called `mcclub` in phpMyAdmin, then import `sql/shared.sql` first and after that `sql/club.sql`, `sql/feed_events.sql` and `sql/auth.sql`. Don't skip `auth.sql`, without it every page fails because the login check needs its column.
 
 `php/db.php` does the connection, so in your php just put `require "db.php";` at the top and use `$conn`. It has the XAMPP login (root, no password). On the school server it picks up the real login from a file that isn't in the repo, so nobody has to edit `db.php` over there and the password stays off github.
 
 The tables I figured we all need are in `shared.sql`. I only put the columns I saw in the wireframe, so add yours:
 
-- `users`: id, full_name, username, email, password, tags, bio, photo, ticket
+- `users`: id, full_name, username, email, password, tags, bio, photo, ticket (plus ticket_expires from `auth.sql`)
 - `clubs`: id, name, description, tags, image, president_id
 - `members`: club_id, user_id, role, joined
 
@@ -32,19 +32,16 @@ There are two roles, `member` and `exec`. The president is the user in `clubs.pr
 
 ## Login
 
-I went with the ticket method from class. Logging in saves a random ticket in `users.ticket`, the browser keeps it in localStorage under `ticket`, and it gets sent with every request.
+It's the ticket method from class, Enting did the login and sign up (`php/auth.php`). Logging in saves a random ticket in `users.ticket` and in a cookie called `ticket`, and it's good for a week.
 
-- `php/check.php` has `getUser($conn)` which gives you the logged in user (or stops with a "login" error), and `getRole($conn, $userId, $clubId)` which gives `member`, `exec`, or an empty string if they're not in the club.
-- in `js/common.js`, `send(url, data, done)` does the POST and adds the ticket for you. If the user isn't logged in it sends them to `login.html`.
-- the For You, My Clubs and Create Club pages read the ticket from a cookie called `ticket` instead, so the login page has to save it in both places (localStorage and the cookie).
+- `php/check.php` has `getUser($conn)` for the php scripts that answer JSON (it gives you the logged in user or stops with a "login" error), `requireLogin($conn)` for the php pages (it sends the browser to `login.html`), and `getRole($conn, $userId, $clubId)` which gives `member`, `exec`, or an empty string if they're not in the club.
+- in `js/common.js`, `send(url, data, done)` does the POST. If the user isn't logged in it sends them to `login.html`.
 
 ## Page names
 
 These are the names in the repo now, my links use them:
 
-`foryou.php`, `myclubs.php`, `createclub.php`, `profile.html`, and for a club `about.html`, `feed.html`, `events.html`, `members.html`.
-
-`login.html` isn't there yet, that's the name `send()` goes to when the user isn't logged in.
+`index.html` (landing), `login.html`, `signup.html`, `foryou.php`, `myclubs.php`, `createclub.php`, `profile.html`, and for a club `about.html`, `feed.html`, `events.html`, `members.html`.
 
 The club pages take the club id in the URL, like `feed.html?club=3`.
 
@@ -52,12 +49,13 @@ The club pages take the club id in the URL, like `feed.html?club=3`.
 
 The part at the top of a club page. It's `showHeader` in `js/club.js` and it's the same one on all four tabs. I put it back to how the wireframe has it: small image, name, tags, president, member count, and the Leave club and Manage buttons on the right. The big banner and the four boxes are gone.
 
-Yvan, I had to change a few of your files for this (`js/club.js`, `css/club.css`, `about.html`, `js/about.js`, `php/members.php`). Each one has a "changes made by" line under your name saying what I touched:
+Yvan, I had to change a few of your files for this (`js/club.js`, `css/club.css`, `about.html`, `js/about.js`, `js/clubform.js`, `php/club.php`, `php/members.php`). Each one has a "changes made by" line under your name saying what I touched:
 
 - Leave club is in the header now, so I took the Leave club button off the about tab. After leaving you land on `myclubs.php`.
 - Manage only shows for execs and opens your edit form on the about tab, so I took the Edit club button off too.
+- Delete club is a button in that edit form now, and any exec can use it, not only the president.
+- the contact email is gone from the edit form, since nothing showed it after the Contact button went.
 - leaving a club or getting removed from it also deletes your RSVPs for that club's events, otherwise the "interested" count stays wrong.
-- founded and requirement don't show anywhere anymore since the boxes are gone. The requirement field is still in the edit form.
 
 ## Text size
 

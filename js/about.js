@@ -2,6 +2,7 @@
 // changes made by Yu Fei Dong - 261239680
 // took out the Leave club and Edit club buttons - they are in the header now
 // the edit form opens by itself when coming from Manage (manage=1)
+// took out the contact email, and Delete club is a button of the edit form (deleteClub)
 // About tab of a club page - the description (like the wireframe) and the edit form for execs
 // Leave club and Manage are in the header (club.js)
 // needs common.js, club.js and clubform.js first
@@ -46,7 +47,6 @@ function openForm() {
 	}
 	showTagChoices(tags);
 	document.getElementById("clubDescription").value = decode(clubInfo.description);
-	document.getElementById("contactEmail").value = decode(clubInfo.contact);
 	document.getElementById("clubForm").style.display = "block";
 	document.getElementById("clubForm").scrollIntoView();
 }
@@ -66,6 +66,15 @@ function saveClub() {
 		});
 	}
 	return false;
+}
+
+// Delete club button of the edit form - for the execs (the president is one too)
+function deleteClub() {
+	if (confirm("Delete this club? Its members, announcements and events will be deleted too. This cannot be undone.")) {
+		send("php/club.php", "action=delete", function(data) {
+			window.location.href = "myclubs.php";
+		});
+	}
 }
 
 // runs when the page opens

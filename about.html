@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Yvan Yin - 261238020 -->
-<!-- changes made by Yu Fei Dong - 261239680 - took out the Leave club and Edit club buttons (they are in the header now) -->
+<!-- changes made by Yu Fei Dong - 261239680 - took out the Leave club and Edit club buttons (they are in the header now) and the contact email, put Delete club in the edit form -->
 <html lang="en">
 	<head>
 		<meta charset="UTF-8">
@@ -46,10 +46,9 @@
 				<div id="tagChoices" class="tagChoices"></div>
 				<label for="clubDescription">Description</label>
 				<textarea id="clubDescription" maxlength="2000"></textarea>
-				<label for="contactEmail">Contact email (optional)</label>
-				<input type="email" id="contactEmail" maxlength="100">
 				<button type="submit">Save changes</button>
 				<button type="button" class="light" onclick="closeForm()">Cancel</button>
+				<button type="button" class="light" onclick="deleteClub()">Delete club</button>
 			</form>
 		</div>
 		<div id="message"></div>
