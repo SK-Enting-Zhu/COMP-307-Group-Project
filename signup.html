@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- Enting Zhu, 261227322-->
+<!-- sign up page -->
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/onboarding.css">
+    <title>McClub Sign up</title>
+</head>
+<body>
+    <div class="nav-bar">
+        <a class="landing-jump" id="logo" href="index.html">McClub</a>
+        <a id="home-jump" href="index.html">Back to home</a>
+    </div>
+
+    <hr>
+
+    <div class="signup-section">
+        <h1>Create your account</h1>
+        <form onsubmit="return signUpForm()">
+            <div class="signup-fields">
+                <div>
+                    <label>Full name</label><br>
+                    <input type="text" id="full-name-input">
+                </div>
+                <div>
+                    <label>Username</label><br>
+                    <input type="text" id="username-input">
+                </div>
+                <div>
+                    <label>Email</label><br>
+                    <input type="email" id="email-input">
+                </div>
+                <div>
+                    <label>Password</label><br>
+                    <input type="password" id="password-input">
+                </div>
+            </div>
+            <label>Pick at least 3 interests</label><br>
+            <div class="tags">
+                <label class="tag"><input type="checkbox" value="Anime">Anime</label>
+                <label class="tag"><input type="checkbox" value="Music">Music</label>
+                <label class="tag"><input type="checkbox" value="Reading">Reading</label>
+                <label class="tag"><input type="checkbox" value="Chess">Chess</label>
+                <label class="tag"><input type="checkbox" value="Games">Games</label>
+                <label class="tag"><input type="checkbox" value="Biology">Biology</label>
+                <label class="tag"><input type="checkbox" value="Film">Film</label>
+                <label class="tag"><input type="checkbox" value="Dance">Dance</label>
+                <label class="tag"><input type="checkbox" value="Biking">Biking</label>
+                <label class="tag"><input type="checkbox" value="Hiking">Hiking</label>
+                <label class="tag"><input type="checkbox" value="Coding">Coding</label>
+                <label class="tag"><input type="checkbox" value="Sport">Sport</label>
+            </div>
+            <div id="message"></div>
+            <button type="submit">Create account</button><br>
+            <a id="login-jump" href="login.html">Already a member? Log in</a>
+        </form>
+    </div>
+    
+    <script src="js/common.js"></script>
+    <script src="js/signup.js"></script>
+</body>
+</html>
