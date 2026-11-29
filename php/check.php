@@ -1,5 +1,7 @@
 <?php
 
+// Enting: made changes and added functions to here. 
+
 // login check for the php scripts and the php pages
 // random ticket is saved in users.ticket and in a cookie called "ticket" at login time
 // browser sends cookie with every request
@@ -114,11 +116,10 @@ function checkOrigin() {
 	}
 }
 
+// finds user of ticket, and returns their row info from db.
 function findUser($conn) {
 	checkOrigin();
-
 	$ticket = trim($_COOKIE["ticket"] ?? "");
-	// finds user of ticket, and returns their row info from db.
 	if ($ticket == "") {
 		$ticket = trim($_POST["ticket"] ?? "");
 	}

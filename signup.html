@@ -20,23 +20,23 @@
 
     <div class="signup-section">
         <h1>Create your account</h1>
-        <form>
+        <form onsubmit="return signUpForm()">
             <div class="signup-fields">
                 <div>
                     <label>Full name</label><br>
-                    <input type="text">
+                    <input type="text" id="full-name-input">
                 </div>
                 <div>
                     <label>Username</label><br>
-                    <input type="text">
+                    <input type="text" id="username-input">
                 </div>
                 <div>
                     <label>Email</label><br>
-                    <input type="email">
+                    <input type="email" id="email-input">
                 </div>
                 <div>
                     <label>Password</label><br>
-                    <input type="password">
+                    <input type="password" id="password-input">
                 </div>
             </div>
             <label>Pick at least 3 interests</label><br>
@@ -54,9 +54,13 @@
                 <label class="tag"><input type="checkbox" value="Coding">Coding</label>
                 <label class="tag"><input type="checkbox" value="Sport">Sport</label>
             </div>
+            <div id="message"></div>
             <button type="submit">Create account</button><br>
             <a id="login-jump" href="login.html">Already a member? Log in</a>
         </form>
     </div>
+    
+    <script src="js/common.js"></script>
+    <script src="js/signup.js"></script>
 </body>
 </html>

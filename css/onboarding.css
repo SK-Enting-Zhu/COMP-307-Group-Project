@@ -170,6 +170,17 @@ hr {
     font-size: 16px;
 }
 
+#message {
+    position: static;
+    transform: none;
+    width: auto;
+    margin-bottom: 8px;
+    padding: 0;
+    background-color: transparent;
+    color: red;
+    font-size : 16px;
+}
+
 #login-button {
     width: 100%;
     margin-top: 6px;
@@ -233,22 +244,21 @@ hr {
     cursor: pointer;
 }
 
-/* checkbox is hidden, clicking the pill still ticks it */
+/* hide checkbox */
 .tag input {
     display: none;
 }
 
-/* a picked interest turns black */
+/* chosen interests becomes dark */
 .tag:has(input:checked) {
     background-color: black;
     color: whitesmoke;
 }
 
-/* width 60% + margin-left 20% leaves 20% on each side, so it's centered */
 .signup-section button {
     width: 60%;
-    margin-top: 6px;
     margin-left: 20%;
+    margin-top: 6px;
     padding: 10px;
     border-radius: 6px;
     font-size: 16px;
