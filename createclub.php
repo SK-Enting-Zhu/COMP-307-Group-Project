@@ -53,7 +53,7 @@ else if ($error === "invalid_file") {
     $errorMessage = "Please upload a valid image format (JPG or PNG only).";
 }
 else if ($error === "file_too_large") {
-    $errorMessage = "Your image is too large. The maximum size is 1.5MB.";
+    $errorMessage = "Your image is too large. The maximum size is 0.8MB.";
 }
 ?>
 

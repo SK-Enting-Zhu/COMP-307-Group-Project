@@ -48,7 +48,7 @@ $clubDesc = $_POST["clubDesc"] ?? "";
 $tagsArray = $_POST["tags"] ?? [];
 $fileName = $_FILES["clubImage"]["name"] ?? "";
 $fileSize = $_FILES["clubImage"]["size"] ?? 0;
-$maxSize = 1572864; // 1.5MB in bytes
+$maxSize = 838861; // 0.8MB in bytes
 
 if ($clubName === "" || $clubDesc === "" || $fileName === "" || empty($tagsArray)) {
     header("Location: createclub.php?error=empty_fields");
