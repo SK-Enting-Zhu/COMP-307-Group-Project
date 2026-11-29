@@ -1,0 +1,310 @@
+/* Enting Zhu, 261227322 */
+/* landing, login and sign up pages */
+
+.nav-bar {
+    display: flex;
+    align-items: center;
+    padding: 10px 30px;
+    height: 72px;
+}
+
+#logo {
+    color: black;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav-bar-right-item {
+    border: solid;
+    margin: 10px;
+    padding: 4px 16px;
+    border-radius: 6px;
+    text-align: center;
+    color: black;
+    font-size: 18px;
+    text-decoration: none;
+}
+
+#login-btn {
+    border-width: 1px;
+    margin-left: auto;
+}
+
+#signup-btn {
+    background-color: black;
+    color: whitesmoke;
+    border-color: black;
+    border-width: 1px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid black;
+    margin: 0;
+}
+
+/* everything under nav bar */
+.content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+}
+
+.intro-section {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 20px 0px 30px;
+}
+
+.intro-text {
+    width: 50%;
+}
+
+#intro-header {
+    font-size: 24px;
+}
+
+#intro-para {
+    font-size: 16px;
+}
+
+/* Get started btn */
+#landing-signup {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 6px;
+    background-color: black;
+    color: whitesmoke;
+    font-size: 18px;
+    text-decoration: none;
+}
+
+#member-text {
+    margin-left: 12px;
+    font-size: 14px;
+}
+
+#landing-login {
+    color: black;
+}
+
+/* grey box until we have a picture */
+.intro-img {
+    width: 50%;
+    height: 250px;
+    border-radius: 10px;
+    background-color: #d9d9d9;
+}
+
+.features-section {
+    display: flex;
+    margin-top: 10px;
+}
+
+.feature {
+    border: solid 6px;
+    margin: 10px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border-width: 1px;
+    flex: 1;
+}
+
+/* grey square and title side by side, top of a card */
+.feature-top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* grey square in a card - flex-shrink 0 stops a long title from squishing it */
+.feature-img {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background-color: #d9d9d9;
+}
+
+.feature-title {
+    text-align: left;
+    margin: 0;
+    font-size: 18px;
+}
+
+.feature p {
+    font-size: 15px;
+}
+
+#home-jump {
+    margin-left: auto;
+    color: black;
+    font-size: 18px;
+    text-decoration: none;
+}
+
+.login-section {
+    border: solid 1px;
+    margin: 50px auto;
+    padding: 16px 20px;
+    align-items: center;
+    max-width: 400px;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.login-section h1 {
+    margin-top: 0;
+    text-align: center;
+    font-size: 24px;
+}
+
+.login-section input {
+    width: 100%;
+    margin: 4px 0 14px;
+    padding: 8px;
+    border: 1px solid black;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+#login-button {
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+#signup-jump {
+    display: block;
+    margin-top: 12px;
+    text-align: center;
+    color: black;
+    font-size: 15px;
+}
+
+.signup-section {
+    border: solid 1px;
+    margin: 50px auto;
+    padding: 16px 20px;
+    align-items: center;
+    max-width: 600px;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.signup-section h1 {
+    margin-top: 0;
+    text-align: center;
+    font-size: 24px;
+}
+
+.signup-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+}
+
+.signup-fields input {
+    width: 100%;
+    margin: 4px 0 14px;
+    padding: 8px;
+    border: 1px solid black;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.tags {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin: 6px 0 16px;
+}
+
+.tag {
+    padding: 4px;
+    border: 1px solid black;
+    border-radius: 20px;
+    text-align: center;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* checkbox is hidden, clicking the pill still ticks it */
+.tag input {
+    display: none;
+}
+
+/* a picked interest turns black */
+.tag:has(input:checked) {
+    background-color: black;
+    color: whitesmoke;
+}
+
+/* width 60% + margin-left 20% leaves 20% on each side, so it's centered */
+.signup-section button {
+    width: 60%;
+    margin-top: 6px;
+    margin-left: 20%;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+#login-jump {
+    display: block;
+    margin-top: 12px;
+    text-align: center;
+    color: black;
+    font-size: 15px;
+}
+
+
+
+/* everything below for phone mode*/
+
+@media (max-width: 600px) {
+    .nav-bar {
+        padding: 10px 15px;
+    }
+
+    /* picture goes under the text */
+    .intro-section {
+        flex-direction: column;
+    }
+
+    .intro-text {
+        width: 100%;
+    }
+
+    .intro-img {
+        width: 100%;
+    }
+
+    /* cards go one under the other */
+    .features-section {
+        flex-direction: column;
+    }
+
+    /* box fills the phone screen, with a small gap on each side */
+    .login-section {
+        max-width: none;
+        margin: 30px 15px;
+    }
+
+    .signup-section {
+        max-width: none;
+        margin: 30px 15px;
+    }
+
+    .signup-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .tags {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
