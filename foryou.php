@@ -145,7 +145,7 @@ usort($recommendedClubs, function($a, $b) {
 
                 // Buttons
                 echo '<div class="buttonsContainer">';
-                echo '<div class="passButton">&cross</div>';
+                echo '<div class="passButton">&cross;</div>';
                 echo '<div class="joinButton">&check;</div>';
                 echo '<div class="passText">pass</div>';
                 echo '<div class="joinText">join</div>';
