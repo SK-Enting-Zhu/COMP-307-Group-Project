@@ -20,7 +20,17 @@ function validateForm(event) {
     else if (clubImage === "") {
         event.preventDefault();
         alert("Please upload a club image.");
-    } 
+    }
+    // Check if image is too large
+    else {
+        const fileSize = document.getElementById("clubImage").files[0].size;
+        const maxSize = 838861; // 0.8MB in bytes
+
+        if (fileSize > maxSize) {
+            event.preventDefault();
+            alert("Your image is too large. The maximum size is 0.8MB.");
+        }
+    }
 }
 
 const form = document.getElementById("clubForm");

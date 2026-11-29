@@ -140,7 +140,9 @@ if ($action == "info") {
 		"members" => $count,
 		"role" => $role,
 		"president" => $president,
-		"events" => $events
+		"events" => $events,
+		// first letter of the username for the profile circle of the nav bar
+		"me" => htmlspecialchars(substr($user["username"], 0, 1))
 	]);
 }
 else if ($action == "edit") {
