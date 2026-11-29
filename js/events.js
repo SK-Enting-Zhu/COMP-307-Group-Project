@@ -209,5 +209,6 @@ script.src = "https://maps.googleapis.com/maps/api/js?key=" + mapKey;
 document.body.appendChild(script);
 
 // runs when the page opens
+// the club header loads first then the events
 setTabs();
-loadEvents();
+showHeader(loadEvents);

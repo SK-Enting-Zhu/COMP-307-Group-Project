@@ -1,5 +1,7 @@
 <?php
 // Yvan Yin - 261238020
+// changes made by Yu Fei Dong - 261239680
+// leave and remove also delete the RSVPs of the user for the events of the club
 // members of a club - for the Members tab and the Join / Leave buttons of the About tab
 // actions: join, leave, list, promote, demote, remove
 // anyone logged in can join, members can leave and see the list
@@ -45,6 +47,10 @@ if ($action == "leave") {
 	if ($user["id"] == $presidentId) {
 		stop("The president cannot leave the club. You can delete the club instead.");
 	}
+	// also takes back the RSVPs of the user for the events of this club
+	$stmt = $conn->prepare("DELETE FROM rsvps WHERE user_id = ? AND event_id IN (SELECT id FROM events WHERE club_id = ?)");
+	$stmt->bind_param("ii", $user["id"], $club);
+	$stmt->execute();
 	$stmt = $conn->prepare("DELETE FROM members WHERE club_id = ? AND user_id = ?");
 	$stmt->bind_param("ii", $club, $user["id"]);
 	$stmt->execute();
@@ -80,6 +86,10 @@ else if ($action == "promote" || $action == "demote" || $action == "remove") {
 		stop("The president cannot be changed or removed.");
 	}
 	if ($action == "remove") {
+		// their RSVPs for the events of this club go too
+		$stmt = $conn->prepare("DELETE FROM rsvps WHERE user_id = ? AND event_id IN (SELECT id FROM events WHERE club_id = ?)");
+		$stmt->bind_param("ii", $id, $club);
+		$stmt->execute();
 		$stmt = $conn->prepare("DELETE FROM members WHERE club_id = ? AND user_id = ?");
 		$stmt->bind_param("ii", $club, $id);
 	}

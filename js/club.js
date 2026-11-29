@@ -1,5 +1,8 @@
 // Yvan Yin - 261238020
-// header of a club page - banner, name, tags, role, president, founded, members, requirement
+// changes made by Yu Fei Dong - 261239680
+// showHeader builds the header of the wireframe now (no more banner and boxes)
+// leaveClub and openManage are new
+// header of a club page - image, name, tags, president, member count and the Leave club / Manage buttons
 // it goes in the <div id="clubHeader"> of the About, Feed, Events and Members tabs
 // needs common.js first (send and club)
 // texts coming from the server already went through htmlspecialchars
@@ -21,44 +24,49 @@ function decode(text) {
 function showHeader(done) {
 	send("php/club.php", "action=info", function(data) {
 		clubInfo = data;
-		var badge = "";
-		if (data.president) {
-			badge = '<span class="tag">&check; president</span>';
-		}
-		else if (data.role != "") {
-			badge = '<span class="tag">&check; ' + data.role + '</span>';
-		}
-		var requirement = data.requirement;
-		if (requirement == "") {
-			requirement = "None";
-		}
-		var founded = data.founded;
-		if (founded == "") {
-			founded = "-";
-		}
-		// one small box per tag of the club
-		var tags = "";
-		for (var i = 0; i < data.tags.length; i++) {
-			tags += '<span class="tag">' + data.tags[i] + '</span>';
-		}
-		// the picture of the club (from Create Club) - a grey banner like the wireframe if there is none
-		var banner = '<div class="banner"></div>';
+		// the picture of the club (from Create Club) - a grey box like the wireframe if there is none
+		var html = '<div class="clubImage"></div>';
 		if (data.image != "") {
-			banner = '<img class="banner" src="clubsImage/' + data.image + '" alt="Picture of the club">';
+			html = '<img class="clubImage" src="clubsImage/' + data.image + '" alt="Picture of the club">';
 		}
-		document.getElementById("clubHeader").innerHTML =
-			banner +
-			'<h1 class="clubName" id="clubName">' + data.name + '</h1>' +
-			'<div class="tags" id="clubTags">' + tags + badge + '</div>' +
-			'<div class="facts">' +
-			'<div class="fact"><span class="time">President</span><br><b>' + data.presidentName + '</b></div>' +
-			'<div class="fact"><span class="time">Founded</span><br><b>' + founded + '</b></div>' +
-			'<div class="fact"><span class="time">Members</span><br><b>' + data.members + '</b></div>' +
-			'<div class="fact"><span class="time">Requirement</span><br><b id="clubRequirement">' + requirement + '</b></div>' +
-			'</div>';
+		html += '<div class="clubInfo"><b class="clubName" id="clubName">' + data.name + '</b><div>';
+		// one small label per tag of the club
+		for (var i = 0; i < data.tags.length; i++) {
+			html += '<span class="tag">' + data.tags[i] + '</span>';
+		}
+		var word = " members";
+		if (data.members == 1) {
+			word = " member";
+		}
+		html += '</div>President: ' + data.presidentName + '<br>' + data.members + word + '</div><div class="clubButtons">';
+		// the president cant leave the club so no button for them
+		if (data.role != "" && !data.president) {
+			html += '<button class="light" onclick="leaveClub()">Leave club</button>';
+		}
+		// only execs get the Manage button
+		if (data.role != "" && data.role != "member") {
+			html += '<button onclick="openManage()">Manage</button>';
+		}
+		document.getElementById("clubHeader").innerHTML = html + '</div>';
 		document.title = "McClub - " + document.getElementById("clubName").textContent;
 		if (done) {
 			done(data);
 		}
 	});
+}
+
+// Leave club button of the header
+// the server also takes back the RSVPs of the user (members.php)
+function leaveClub() {
+	if (confirm("Leave this club?")) {
+		send("php/members.php", "action=leave", function(data) {
+			window.location.href = "myclubs.php";
+		});
+	}
+}
+
+// Manage button of the header
+// goes to the About tab with the edit form open (about.js)
+function openManage() {
+	window.location.href = "about.html?club=" + encodeURIComponent(club) + "&manage=1";
 }

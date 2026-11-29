@@ -1,62 +1,65 @@
 /* Yvan Yin - 261238020 */
+/* changes made by Yu Fei Dong - 261239680
+	the club header part (wireframe layout) and its phone rules at the bottom */
 /* club header, About tab, Members tab and Create a Club page */
 
 /* ---------- club header (club.js) ---------- */
 
-/* grey box like the banner of the wireframe */
-.banner {
-	display: block;
-	width: 100%;
-	height: 140px;
-	background-color: #DDDDDD;
-	border-radius: 6px;
+/* image on the left then the info then the buttons (same as the wireframe) */
+#clubHeader {
+	display: flex;
+	align-items: flex-start;
+	gap: 15px;
+	margin-bottom: 10px;
 }
 
-/* the club picture fills the banner without being stretched */
-img.banner {
+/* stays a grey box when the club has no image
+	the club picture fills it without being stretched */
+.clubImage {
+	flex-shrink: 0;
+	width: 150px;
+	height: 80px;
+	background-color: #DDDDDD;
+	border-radius: 6px;
 	object-fit: cover;
 }
 
+.clubInfo {
+	flex: 1;
+	min-width: 0;
+	font-size: 14px;
+	overflow-wrap: anywhere;
+}
+
+/* title of the Profile page */
 .clubName {
 	margin: 15px 0 8px 0;
 	font-size: 26px;
 	overflow-wrap: anywhere;
 }
 
-.tags {
-	margin-bottom: 15px;
+/* name of the club in the header */
+#clubHeader .clubName {
+	font-size: 20px;
 }
 
-/* small box with a border for the tags and the role */
+/* tag of a club and role of a member - small rounded label */
 .tag {
 	display: inline-block;
-	border: 1px solid #999999;
-	border-radius: 4px;
-	padding: 2px 8px;
-	margin-right: 6px;
-	font-size: 13px;
+	border: 1px solid black;
+	border-radius: 12px;
+	padding: 1px 10px;
+	margin: 5px 5px 5px 0;
+	font-size: 12px;
 }
 
-/* President, Founded, Members, Requirement - 4 boxes side by side */
-.facts {
-	display: flex;
-	gap: 10px;
-	margin-bottom: 20px;
-}
-
-.fact {
-	flex: 1;
-	min-width: 0;
-	border: 1px dashed #999999;
-	border-radius: 4px;
-	padding: 8px;
-	font-size: 14px;
-	overflow-wrap: anywhere;
+.clubButtons button {
+	margin-left: 6px;
 }
 
 /* ---------- About tab ---------- */
 
-/* description on the left and Upcoming events on the right */
+/* only the description, like the wireframe */
 .about {
 	display: flex;
 	align-items: flex-start;
@@ -66,66 +69,6 @@ img.banner {
 .aboutMain {
 	flex: 3;
 	min-width: 0;
-}
-
-.about .upcoming {
-	flex: 1;
-}
-
-.buttons {
-	margin-top: 15px;
-}
-
-/* hidden until we know who the user is (about.js) */
-.buttons button, .buttons a {
-	display: none;
-	margin: 0 8px 8px 0;
-}
-
-/* a link that looks like the black button */
-a.button {
-	background-color: black;
-	color: white;
-	border: 1px solid black;
-	border-radius: 4px;
-	padding: 6px 12px;
-	font-size: 14px;
-	text-decoration: none;
-}
-
-/* one event of the Upcoming events box
-	starts with .about so it doesnt change the .next of feed.css (Feed tab) */
-.about .next {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	border-top: 1px solid #CCCCCC;
-	padding-top: 8px;
-	margin-top: 8px;
-	font-size: 14px;
-	overflow-wrap: anywhere;
-}
-
-.about .next:first-child {
-	border-top: none;
-}
-
-/* MMM DD square of the wireframe */
-.about .date {
-	flex-shrink: 0;
-	width: 40px;
-	border: 1px solid #999999;
-	border-radius: 4px;
-	text-align: center;
-	font-size: 12px;
-	padding: 2px;
-}
-
-.about .more {
-	display: block;
-	margin-top: 10px;
-	color: #888888;
-	font-size: 13px;
 }
 
 /* ---------- forms (Create a Club and Edit club) ---------- */
@@ -207,20 +150,19 @@ a.button {
 
 /* ---------- phone ---------- */
 @media (max-width: 600px) {
-	/* the 4 boxes go 2 by 2 */
-	.facts {
+	/* the buttons of the club header go under the image and the info */
+	#clubHeader {
 		flex-wrap: wrap;
 	}
-	.fact {
-		flex: 1 1 40%;
+	.clubImage {
+		width: 90px;
+		height: 60px;
 	}
-	/* Upcoming events goes under the description */
-	.about {
-		flex-direction: column;
-	}
-	.aboutMain, .about .upcoming {
-		flex: none;
+	.clubButtons {
 		width: 100%;
+	}
+	.clubButtons button {
+		margin: 0 6px 0 0;
 	}
 	/* the actions go on their own line under the name
 		so the name keeps the whole width (46px = picture 36px + gap 10px) */

@@ -1,10 +1,13 @@
 <?php
 // Yvan Yin - 261238020
+// changes made by Yu Fei Dong - 261239680
+// took out the contact email (nothing shows it anymore)
+// delete is for all the execs now - not only the president
 // a club itself - for the club header, the About tab and the Create Club page
 // actions: info, create, edit, delete
 // anyone logged in can see the info (so they can decide to join)
 // anyone logged in can create a club and becomes its president
-// only execs can edit, only the president can delete
+// only execs can edit and delete (the president is an exec too)
 require "db.php";
 require "check.php";
 header("Content-Type: application/json");
@@ -19,8 +22,6 @@ $tagNames = ["Anime", "Music", "Reading", "Chess", "Games", "Biology", "Film", "
 function checkFields($tagNames) {
 	$name = trim($_POST["name"] ?? "");
 	$description = trim($_POST["description"] ?? "");
-	$requirement = trim($_POST["requirement"] ?? "");
-	$contact = trim($_POST["contact"] ?? "");
 	$tags = [];
 	foreach (explode(",", $_POST["tags"] ?? "") as $tag) {
 		$tag = trim($tag);
@@ -40,15 +41,11 @@ function checkFields($tagNames) {
 	if (count($tags) == 0) {
 		stop("Please pick at least one tag.");
 	}
-	// mb_strlen counts characters like the browser (maxlength) and MySQL (VARCHAR) do
-	// strlen would count bytes, so a name with accents (é = 2 bytes) would look too long
-	if (mb_strlen($name) > 100 || mb_strlen($description) > 2000 || mb_strlen($requirement) > 200) {
-		stop("The name, the description or the requirement is too long.");
+	// strlen counts bytes (mbstring is not on the school server), so a letter with an accent counts as 2
+	if (strlen($name) > 100 || strlen($description) > 2000) {
+		stop("The name or the description is too long.");
 	}
-	if ($contact != "" && (mb_strlen($contact) > 100 || !filter_var($contact, FILTER_VALIDATE_EMAIL))) {
-		stop("The contact has to be an email address.");
-	}
-	return [$name, implode(",", $tags), $description, $requirement, $contact];
+	return [$name, implode(",", $tags), $description];
 }
 
 // the tags string of the database as a list, ready to be shown
@@ -79,11 +76,11 @@ $club = intval($_POST["club"] ?? 0);
 $action = $_POST["action"] ?? "";
 
 if ($action == "create") {
-	list($name, $tags, $description, $requirement, $contact) = checkFields($tagNames);
+	list($name, $tags, $description) = checkFields($tagNames);
 	checkName($conn, $name, 0);
 	$today = date("Y-m-d");
-	$stmt = $conn->prepare("INSERT INTO clubs (name, description, president_id, tags, requirement, contact, founded) VALUES (?, ?, ?, ?, ?, ?, ?)");
-	$stmt->bind_param("ssissss", $name, $description, $user["id"], $tags, $requirement, $contact, $today);
+	$stmt = $conn->prepare("INSERT INTO clubs (name, description, president_id, tags, founded) VALUES (?, ?, ?, ?, ?)");
+	$stmt->bind_param("ssiss", $name, $description, $user["id"], $tags, $today);
 	$stmt->execute();
 	$id = $conn->insert_id;
 	// the president is also an exec of the club (see README)
@@ -95,7 +92,7 @@ if ($action == "create") {
 }
 
 // every other action is about an existing club
-$stmt = $conn->prepare("SELECT clubs.id, clubs.name, clubs.description, clubs.tags, clubs.image, clubs.requirement, clubs.contact, clubs.founded, clubs.president_id, users.full_name FROM clubs JOIN users ON clubs.president_id = users.id WHERE clubs.id = ?");
+$stmt = $conn->prepare("SELECT clubs.id, clubs.name, clubs.description, clubs.tags, clubs.image, clubs.founded, clubs.president_id, users.full_name FROM clubs JOIN users ON clubs.president_id = users.id WHERE clubs.id = ?");
 $stmt->bind_param("i", $club);
 $stmt->execute();
 $row = $stmt->get_result()->fetch_assoc();
@@ -138,8 +135,6 @@ if ($action == "info") {
 		// file name of the club picture in clubsImage/ (uploaded by Create Club of P2) - "" if none
 		// basename keeps only the file name so the path cant leave the folder
 		"image" => htmlspecialchars(basename($row["image"] ?? "")),
-		"requirement" => htmlspecialchars($row["requirement"]),
-		"contact" => htmlspecialchars($row["contact"]),
 		"founded" => $founded,
 		"presidentName" => htmlspecialchars($row["full_name"]),
 		"members" => $count,
@@ -152,16 +147,16 @@ else if ($action == "edit") {
 	if (!$exec) {
 		stop("Only execs can edit the club.");
 	}
-	list($name, $tags, $description, $requirement, $contact) = checkFields($tagNames);
+	list($name, $tags, $description) = checkFields($tagNames);
 	checkName($conn, $name, $club);
-	$stmt = $conn->prepare("UPDATE clubs SET name = ?, tags = ?, description = ?, requirement = ?, contact = ? WHERE id = ?");
-	$stmt->bind_param("sssssi", $name, $tags, $description, $requirement, $contact, $club);
+	$stmt = $conn->prepare("UPDATE clubs SET name = ?, tags = ?, description = ? WHERE id = ?");
+	$stmt->bind_param("sssi", $name, $tags, $description, $club);
 	$stmt->execute();
 	echo json_encode(["ok" => true]);
 }
 else if ($action == "delete") {
-	if (!$president) {
-		stop("Only the president can delete the club.");
+	if (!$exec) {
+		stop("Only execs can delete the club.");
 	}
 	// the database also deletes the members, announcements, events... of the club (CASCADE)
 	$stmt = $conn->prepare("DELETE FROM clubs WHERE id = ?");

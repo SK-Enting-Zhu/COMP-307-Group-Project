@@ -13,18 +13,28 @@ var busy = false;
 // the club id and the login ticket get added to it
 // done(data) is called with the JSON answer if everything went well
 function send(url, data, done) {
+	// if busy do nothing
 	if (busy) {
 		return;
 	}
+	// now we busy
 	busy = true;
+	// the request - we learned xmlhttprequest, and saw briefly fetch
+	// but fetch is just the modern approach
 	fetch(url, {
 		method: "POST",
 		headers: {"Content-Type": "application/x-www-form-urlencoded"},
 		body: data + "&club=" + encodeURIComponent(club) + "&ticket=" + encodeURIComponent(localStorage.getItem("ticket") || "")
 	})
+
+	// after receiving the output package from fetch
+	// grabs the response, in this case its a JSON package, put it into data
+	// the server is busy during fetch, after .then() it is free again
 	.then(response => response.json())
 	.then(data => {
 		busy = false;
+
+		// if no error, run a function on the data
 		if (data.error == "login") {
 			// not logged in or the ticket is not good anymore
 			window.location.href = "login.html";
