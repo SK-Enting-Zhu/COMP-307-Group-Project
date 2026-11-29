@@ -47,6 +47,8 @@ $clubName = $_POST["clubName"] ?? "";
 $clubDesc = $_POST["clubDesc"] ?? "";
 $tagsArray = $_POST["tags"] ?? [];
 $fileName = $_FILES["clubImage"]["name"] ?? "";
+$fileSize = $_FILES["clubImage"]["size"] ?? 0;
+$maxSize = 1572864; // 1.5MB in bytes
 
 if ($clubName === "" || $clubDesc === "" || $fileName === "" || empty($tagsArray)) {
     header("Location: createclub.php?error=empty_fields");
@@ -55,6 +57,12 @@ if ($clubName === "" || $clubDesc === "" || $fileName === "" || empty($tagsArray
 
 // Convert tagsArray to a string
 $tags = implode(",", $tagsArray);
+
+// Check if file size is respected
+if ($fileSize > $maxSize) {
+    header("Location: createclub.php?error=file_too_large");
+    exit();
+}
 
 // Move file from temp to clubsImage
 $fileExtension = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
