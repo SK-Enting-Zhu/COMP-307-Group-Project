@@ -119,7 +119,7 @@ function findUser($conn) {
 
 	$ticket = trim($_COOKIE["ticket"] ?? "");
 	// finds user of ticket, and returns their row info from db.
-	if ($ticket = "") {
+	if ($ticket == "") {
 		$ticket = trim($_POST["ticket"] ?? "");
 	}
 
