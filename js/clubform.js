@@ -25,7 +25,6 @@ function showTagChoices(checked) {
 function clubFormData() {
 	var name = document.getElementById("name").value.trim();
 	var description = document.getElementById("clubDescription").value.trim();
-	var requirement = document.getElementById("requirement").value.trim();
 	var contact = document.getElementById("contactEmail").value.trim();
 	var tags = [];
 	var boxes = document.querySelectorAll("#tagChoices input:checked");
@@ -48,7 +47,6 @@ function clubFormData() {
 	return "name=" + encodeURIComponent(name) +
 		"&tags=" + encodeURIComponent(tags.join(",")) +
 		"&description=" + encodeURIComponent(description) +
-		"&requirement=" + encodeURIComponent(requirement) +
 		"&contact=" + encodeURIComponent(contact);
 }
 

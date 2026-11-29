@@ -27,22 +27,13 @@
 				<a id="eventsTab">Events</a>
 				<a id="membersTab">Members</a>
 			</div>
+			<!-- only the description, like the About tab of the wireframe -->
 			<div class="about">
 				<div class="aboutMain">
 					<div class="box">
 						<b>About</b>
 						<p class="text" id="description"></p>
 					</div>
-					<!-- about.js shows the buttons that fit the user -->
-					<div class="buttons">
-						<a class="button" id="contact">Contact</a>
-						<button id="join" onclick="join()">Join club</button>
-						<button id="delete" class="light" onclick="deleteClub()">Delete club</button>
-					</div>
-				</div>
-				<div class="upcoming box">
-					<b>Upcoming events</b>
-					<div id="upcoming"></div>
 				</div>
 			</div>
 			<!-- form to edit the club - only shown to execs -->
@@ -55,8 +46,6 @@
 				<div id="tagChoices" class="tagChoices"></div>
 				<label for="clubDescription">Description</label>
 				<textarea id="clubDescription" maxlength="2000"></textarea>
-				<label for="requirement">Requirement to join (leave empty if none)</label>
-				<input type="text" id="requirement" maxlength="200" placeholder="Example: audition">
 				<label for="contactEmail">Contact email (optional)</label>
 				<input type="email" id="contactEmail" maxlength="100">
 				<button type="submit">Save changes</button>

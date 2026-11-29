@@ -59,7 +59,7 @@
 
 /* ---------- About tab ---------- */
 
-/* description on the left and Upcoming events on the right */
+/* only the description, like the wireframe */
 .about {
 	display: flex;
 	align-items: flex-start;
@@ -69,66 +69,6 @@
 .aboutMain {
 	flex: 3;
 	min-width: 0;
-}
-
-.about .upcoming {
-	flex: 1;
-}
-
-.buttons {
-	margin-top: 15px;
-}
-
-/* hidden until we know who the user is (about.js) */
-.buttons button, .buttons a {
-	display: none;
-	margin: 0 8px 8px 0;
-}
-
-/* a link that looks like the black button */
-a.button {
-	background-color: black;
-	color: white;
-	border: 1px solid black;
-	border-radius: 4px;
-	padding: 6px 12px;
-	font-size: 14px;
-	text-decoration: none;
-}
-
-/* one event of the Upcoming events box
-	starts with .about so it doesnt change the .next of feed.css (Feed tab) */
-.about .next {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	border-top: 1px solid #CCCCCC;
-	padding-top: 8px;
-	margin-top: 8px;
-	font-size: 14px;
-	overflow-wrap: anywhere;
-}
-
-.about .next:first-child {
-	border-top: none;
-}
-
-/* MMM DD square of the wireframe */
-.about .date {
-	flex-shrink: 0;
-	width: 40px;
-	border: 1px solid #999999;
-	border-radius: 4px;
-	text-align: center;
-	font-size: 12px;
-	padding: 2px;
-}
-
-.about .more {
-	display: block;
-	margin-top: 10px;
-	color: #888888;
-	font-size: 13px;
 }
 
 /* ---------- forms (Create a Club and Edit club) ---------- */
@@ -223,14 +163,6 @@ a.button {
 	}
 	.clubButtons button {
 		margin: 0 6px 0 0;
-	}
-	/* Upcoming events goes under the description */
-	.about {
-		flex-direction: column;
-	}
-	.aboutMain, .about .upcoming {
-		flex: none;
-		width: 100%;
 	}
 	/* the actions go on their own line under the name
 		so the name keeps the whole width (46px = picture 36px + gap 10px) */
