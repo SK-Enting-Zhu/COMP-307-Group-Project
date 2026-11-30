@@ -9,6 +9,8 @@ $username = $user["username"];
 
 //////////////////////////////////////////////////////////////
 
+// Enting: rewired everything to work like above
+
 /*
 
 $conn = new mysqli("localhost", "root", "", "mcclub_db");
@@ -55,6 +57,21 @@ else if ($error === "invalid_file") {
 else if ($error === "file_too_large") {
     $errorMessage = "Your image is too large. The maximum size is 0.8MB.";
 }
+// Enting: need these for the extra checks
+else if ($error === "bad_tags") {
+    $errorMessage = "Please pick tags from the list.";
+}
+else if ($error === "too_long") {
+    $errorMessage = "The name or the description is too long.";
+}
+else if ($error === "name_taken") {
+    $errorMessage = "There is already a club with this name.";
+}
+else if ($error === "upload_failed") {
+    $errorMessage = "Your image could not be uploaded. Please try again.";
+}
+
+
 ?>
 
 <!DOCTYPE html>

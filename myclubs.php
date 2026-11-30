@@ -9,6 +9,8 @@ $username = $user["username"];
 
 //////////////////////////////////////////////////////////////
 
+// Enting: rewired everything to work like above
+
 /*
 
 $conn = new mysqli("localhost", "root", "", "mcclub_db");
@@ -96,9 +98,10 @@ $result = $stmt->get_result();
                         echo '<div class="clubImage">';
                         echo '<img src="' . $imagePath . '" alt="Club Image">';
                         echo "</div>";
-
+                        
                         echo '<div class="clubName">';
-                        echo $clubName;
+                        // echo $clubName;              Enting: need html special chars like below: 
+                        echo htmlspecialchars($clubName);
                         echo "</div>";
 
                         echo "</a>";
