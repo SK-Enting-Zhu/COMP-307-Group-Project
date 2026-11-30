@@ -8,14 +8,22 @@ require "db.php";
 require "check.php";
 header("Content-Type: application/json");
 
+// same stuff as announcement.php stuff
 $user = getUser($conn);
 $club = intval($_POST["club"] ?? 0);
+
 if (getRole($conn, $user["id"], $club) == "") {
 	stop("You are not a member of this club.");
 }
 $action = $_POST["action"] ?? "";
 $id = intval($_POST["id"] ?? 0);
 
+// handles "security" through the sql queries itself by using where 
+// UPDATE comments SET content = ? WHERE id = ? AND user_id = ?
+// since WHERE would only match if the user_id is the same as 
+// the logged in user, so nobody can edit someone else's comment
+
+// the rest is just handling writing to db and returning json responses
 if ($action == "add" || $action == "edit") {
 	$content = trim($_POST["content"] ?? "");
 	if ($content == "") {

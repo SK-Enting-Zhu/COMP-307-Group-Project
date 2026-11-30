@@ -15,9 +15,12 @@ function pfp(u) {
 function loadFeed() {
 	send("php/announcements.php", "action=list", function(data) {
 		// only execs can write an announcement
+		// potentially bad security
 		if (data.exec) {
 			document.getElementById("postBox").style.display = "block";
 		}
+		// goes index by index in the final 2d array output packet
+		// and builds the annoucements and comments html using postHTMl
 		var html = "";
 		for (var i = 0; i < data.posts.length; i++) {
 			html += postHtml(data.posts[i], data.exec);
@@ -25,12 +28,15 @@ function loadFeed() {
 		if (html == "") {
 			html = '<p class="empty">No announcements yet.</p>';
 		}
+		// assign the html
 		document.getElementById("posts").innerHTML = html;
 	});
 }
 
 
 // HTML of one announcement with its comments
+// it builds the full html code including all the onclick functions
+// and returns the html string
 function postHtml(p, exec) {
 	var html = '<div class="post box"><div class="postTop">' + pfp(p) +
 		'<div><b>' + p.name + '</b><br><span class="time">' + p.time + '</span></div>';
@@ -54,12 +60,16 @@ function postHtml(p, exec) {
 	return html;
 }
 
+// exec tools - called using action=add
 function addPost() {
 	var text = document.getElementById("postText").value.trim();
 	if (text == "") {
 		showMessage("The announcement cannot be empty.");
 		return;
 	}
+	// the CGI string is modified since here the user is sending their typed inputs aswell
+	// that we want to send to the server. That part is under the postText id in the text var
+	// we append that to the CGI string with &content=
 	send("php/announcements.php", "action=add&content=" + encodeURIComponent(text), function(data) {
 		document.getElementById("postText").value = "";
 		loadFeed();
@@ -67,6 +77,7 @@ function addPost() {
 }
 
 // replaces the text of the announcement by a text box with Save and Cancel
+// simple pure js html, nothing server related
 function editPost(id) {
 	// already being edited
 	if (document.getElementById("editPost" + id)) {

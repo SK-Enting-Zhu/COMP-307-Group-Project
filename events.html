@@ -27,7 +27,9 @@
 				<a id="eventsTab" class="active">Events</a>
 				<a id="membersTab">Members</a>
 			</div>
+
 			<!-- button and form to create or edit an event - only shown to execs -->
+			<!-- if not exec, just dont see any of this form -->
 			<button id="newEvent" onclick="openForm()">Create event</button>
 			<form id="eventForm" class="box" onsubmit="return saveEvent()">
 				<b id="formTitle">Create event</b>
@@ -43,9 +45,12 @@
 				<button type="button" class="light" onclick="closeForm()">Cancel</button>
 			</form>
 			<!-- events.js puts the events here -->
+			<!-- so members only actually just see this -->
 			<div id="events" class="box"></div>
 		</div>
+
 		<div id="message"></div>
+
 		<script src="js/common.js"></script>
 		<script src="js/club.js"></script>
 		<script src="js/events.js"></script>

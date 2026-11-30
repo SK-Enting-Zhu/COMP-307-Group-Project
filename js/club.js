@@ -1,5 +1,4 @@
 // Yvan Yin - 261238020
-// changes made by Yu Fei Dong - 261239680
 // showHeader builds the header of the wireframe now (no more banner and boxes)
 // leaveClub and openManage are new
 // header of a club page - image, name, tags, president, member count and the Leave club / Manage buttons
