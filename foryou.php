@@ -126,23 +126,23 @@ usort($recommendedClubs, function($a, $b) {
                 echo '</div>';
 
                 echo '<div class="clubName">';
-                echo $firstClub["name"];
+                echo htmlspecialchars($firstClub["name"]);
                 echo '</div>';
 
                 echo '<div class="clubTags">';
                 foreach ($tagsArray as $tag) {
                     echo '<div class="tag">';
-                    echo $tag;
+                    echo htmlspecialchars($tag);
                     echo '</div>';
                 }
                 echo '</div>';
 
                 echo '<div class="clubDesc">';
-                echo $firstClub["description"];
+                echo htmlspecialchars($firstClub["description"]);
                 echo '</div>';
 
                 echo '<div class="clubPresident">';
-                echo 'President: ' . $firstClub["full_name"];
+                echo 'President: ' . htmlspecialchars($firstClub["full_name"]);
                 echo '</div>';
 
                 echo '<div class="tagsIntersection">';
@@ -150,7 +150,7 @@ usort($recommendedClubs, function($a, $b) {
                     echo 'No shared interests yet';
                 }
                 else {
-                    echo $firstClub["sharedTagsCount"] . ' shared interest(s): ' . $firstClub["sharedTagsString"];
+                    echo $firstClub["sharedTagsCount"] . ' shared interest(s): ' . htmlspecialchars($firstClub["sharedTagsString"]);
                 }
                 echo '</div>';
 
@@ -172,12 +172,12 @@ usort($recommendedClubs, function($a, $b) {
                     echo '<div class="clubData"
                           data-id="' . $club["id"] . '"
                           data-image="' . $club["image"] . '"
-                          data-name="' . $club["name"] . '"
-                          data-tags="' . $club["tags"] . '"
-                          data-desc="' . $club["description"] . '"
-                          data-president="' . $club["full_name"] . '"
+                          data-name="' . htmlspecialchars($club["name"]) . '"
+                          data-tags="' . htmlspecialchars($club["tags"]) . '"
+                          data-desc="' . htmlspecialchars($club["description"]) . '"
+                          data-president="' . htmlspecialchars($club["full_name"]) . '"
                           data-sharedtagscount="' . $club["sharedTagsCount"] . '"
-                          data-sharedtagsstring="' . $club["sharedTagsString"] . '">
+                          data-sharedtagsstring="' . htmlspecialchars($club["sharedTagsString"]) . '">
                           </div>';
                 }
 
@@ -196,6 +196,17 @@ usort($recommendedClubs, function($a, $b) {
             let currentHiddenClubIndex = 0;
             // ID of current visible club
             let currentClubId = <?php echo (count($recommendedClubs) !== 0) ? $recommendedClubs[0]["id"] : "null"; ?>;
+
+            ////////////////////////////////////////////////////////////////////////////////////////////////
+            
+            // turns text into safe HTML so club descriptions aren't accidentally ran.
+            function escapeHTML(text) {
+                const box = document.createElement("div");
+                box.textContent = text;
+                return box.innerHTML;
+            }
+
+            ////////////////////////////////////////////////////////////////////////////////////////////////
 
             function showNextClub() {
                 // No more hidden clubs
@@ -220,13 +231,13 @@ usort($recommendedClubs, function($a, $b) {
                 let tagsHTML = "";
                 const tagsArray = tags.split(",");
                 tagsArray.forEach(tag => {
-                    tagsHTML += `<div class="tag">${tag}</div>`;
+                    tagsHTML += `<div class="tag">${escapeHTML(tag)}</div>`;
                 });
 
                 // Build html for shared tags
                 let sharedTagsHTML = "";
                 if (sharedTagsCount > 0) {
-                    sharedTagsHTML = `${sharedTagsCount} shared interest(s): ${sharedTagsString}`;
+                    sharedTagsHTML = `${sharedTagsCount} shared interest(s): ${escapeHTML(sharedTagsString)}`;
                 }
                 else {
                     sharedTagsHTML = "No shared interests yet";
@@ -236,10 +247,10 @@ usort($recommendedClubs, function($a, $b) {
                     <div class="clubImage">
                         <img src="clubsImage/${image}" alt="Club Image">
                     </div>
-                    <div class="clubName">${name}</div>
+                    <div class="clubName">${escapeHTML(name)}</div>
                     <div class="clubTags">${tagsHTML}</div>
-                    <div class="clubDesc">${desc}</div>
-                    <div class="clubPresident">President: ${president}</div>
+                    <div class="clubDesc">${escapeHTML(desc)}</div>
+                    <div class="clubPresident">President: ${escapeHTML(president)}</div>
                     <div class="tagsIntersection">${sharedTagsHTML}</div>
                 `;
 

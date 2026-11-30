@@ -26,7 +26,7 @@ function stop($error) {
 
 /*
 
-removed by by Enting
+removed by Enting
 
 // returns the row of the logged in user
 // if the ticket is missing or wrong it ends the script with the error "login"
