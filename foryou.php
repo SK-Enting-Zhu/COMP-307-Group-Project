@@ -10,6 +10,8 @@ $userTags = $user["tags"];
 
 //////////////////////////////////////////////////////////////
 
+// Enting: rewired everything to work like above
+
 /*
 
 $conn = new mysqli("localhost", "root", "", "mcclub_db");
