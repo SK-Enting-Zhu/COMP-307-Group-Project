@@ -27,6 +27,7 @@
 	display: block;
 	height: 60px;
 	margin-bottom: 8px;
+	resize: none;
 }
 
 .post {
@@ -52,6 +53,7 @@
 	display: block;
 	height: 80px;
 	margin-bottom: 8px;
+	resize: none;
 }
 
 /* comments are under a line (same as the wireframe) */
