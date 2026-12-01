@@ -1,6 +1,4 @@
 // Yu Fei Dong - 261239680
-// Feed tab of a club page - announcements, comments and the Upcoming events box
-// texts coming from the server already went through htmlspecialchars
 
 // round picture of a user
 // if there is no photo it shows the first letter of the name
@@ -11,7 +9,10 @@ function pfp(u) {
 	return '<span class="pfp">' + u.name.charAt(0) + '</span>';
 }
 
-// gets the announcements of the club and build the list
+// explained this once - the same functionality for events.js
+// called upon load through showHeader, request annoucements.php with the list action
+// it calls the server to build the html of announcements and comments, returned in an array
+// we iterate through that array row by row uring postHTML to build the html of each announcement and its comments
 function loadFeed() {
 	send("php/announcements.php", "action=list", function(data) {
 		// only execs can write an announcement

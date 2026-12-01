@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!-- Yu Fei Dong - 261239680 -->
 <html lang="en">
+	<!-- no comments for exact same part as feed.html -->
 	<head>
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,8 +10,8 @@
 		<link rel="stylesheet" href="css/club.css">
 		<link rel="stylesheet" href="css/events.css">
 	</head>
+
 	<body>
-		<!-- nav bar of the logged in pages -->
 		<div class="nav">
 			<a class="logo" href="myclubs.php">McClub</a>
 			<a href="foryou.php">For You</a>
@@ -18,8 +19,8 @@
 			<a href="createclub.php">Create Club</a>
 			<a class="pfp" href="profile.html">pfp</a>
 		</div>
+
 		<div class="page">
-			<!-- club header - showHeader() in club.js puts the image, name, tags, president and member count here -->
 			<div id="clubHeader"></div>
 			<div class="tabs">
 				<a id="aboutTab">About</a>
@@ -27,7 +28,8 @@
 				<a id="eventsTab" class="active">Events</a>
 				<a id="membersTab">Members</a>
 			</div>
-
+			
+			<!-- This section starts to differ from feed.html -->
 			<!-- button and form to create or edit an event - only shown to execs -->
 			<!-- if not exec, just dont see any of this form -->
 			<button id="newEvent" onclick="openForm()">Create event</button>

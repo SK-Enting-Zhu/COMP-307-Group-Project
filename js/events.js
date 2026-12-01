@@ -1,9 +1,6 @@
 // Yu Fei Dong - 261239680
-// Events tab of a club page - list of events, RSVP, map of the meeting point and the form for execs
-// texts coming from the server already went through htmlspecialchars
 
-// Google Maps key
-// used to draw the maps and to find the position of a meeting point
+// Google Maps API key
 var mapKey = "AIzaSyAiyHMVgJnhrXoU1W3cxcagJ5ZhlDmJO6s";
 
 // events of the last load
@@ -14,22 +11,26 @@ var events = [];
 // 0 when the form is creating a new event
 var editing = 0;
 
-// gets the events of the club and build the list
+// called upon html page load
+// works the same as feed.js
 function loadEvents() {
 	send("php/events.php", "action=list", function(data) {
 		events = data.events;
-		// only execs can create an event
+
 		if (data.exec) {
 			document.getElementById("newEvent").style.display = "inline-block";
 		}
 		var html = "";
 		var i;
+
 		for (i = 0; i < events.length; i++) {
 			html += eventHtml(i, data.exec);
 		}
+
 		if (html == "") {
 			html = '<p class="empty">No upcoming events.</p>';
 		}
+
 		document.getElementById("events").innerHTML = html;
 		for (i = 0; i < events.length; i++) {
 			showRsvp(events[i]);
@@ -37,7 +38,8 @@ function loadEvents() {
 	});
 }
 
-// HTML of one event - the line you click then the panel with the details
+// same exact job as postHTML from feed.js
+// builds the full html code for a single event
 function eventHtml(i, exec) {
 	var e = events[i];
 	var html = '<button class="accordion" onclick="toggleEvent(' + i + ')">' +
@@ -48,20 +50,21 @@ function eventHtml(i, exec) {
 		'<p class="text" id="description' + e.id + '">' + e.description + '</p></div>' +
 		'<div class="map" id="map' + e.id + '">No map for this meeting point.</div></div>' +
 		'<button id="rsvp' + e.id + '" onclick="rsvp(' + i + ')"></button><span class="going" id="going' + e.id + '"></span>';
+
 	if (exec) {
 		html += '<span class="actions"><a onclick="editEvent(' + i + ')">Edit</a><a onclick="deleteEvent(' + i + ')">Delete</a></span>';
 	}
 	return html + '</div>';
 }
 
-// RSVP button and count of an event
-// the button turns white when the user already said yes
+// displays the RSVP button
 function showRsvp(e) {
 	var button = document.getElementById("rsvp" + e.id);
 	if (e.rsvp) {
 		button.innerHTML = "Cancel RSVP";
 		button.className = "light";
 	}
+
 	else {
 		button.innerHTML = "RSVP";
 		button.className = "";
@@ -77,6 +80,7 @@ function rsvp(i) {
 	if (e.rsvp) {
 		going = 0;
 	}
+
 	send("php/rsvp.php", "event=" + e.id + "&going=" + going, function(data) {
 		e.rsvp = data.going;
 		e.going = data.count;
@@ -84,7 +88,7 @@ function rsvp(i) {
 	});
 }
 
-// opens or closes the panel of an event (same idea as the accordion example)
+// opens or closes the panel of an event (copied from the accordion example)
 function toggleEvent(i) {
 	var e = events[i];
 	var panel = document.getElementById("panel" + e.id);
@@ -92,6 +96,7 @@ function toggleEvent(i) {
 		panel.style.display = "none";
 		document.getElementById("sign" + e.id).innerHTML = "+";
 	}
+
 	else {
 		panel.style.display = "block";
 		document.getElementById("sign" + e.id).innerHTML = "&minus;";
@@ -106,6 +111,7 @@ function drawMap(e) {
 	if (e.lat === null || e.drawn || typeof google == "undefined") {
 		return;
 	}
+
 	var pos = new google.maps.LatLng(e.lat, e.lng);
 	var map = new google.maps.Map(document.getElementById("map" + e.id), {center: pos, zoom: 15});
 	var marker = new google.maps.Marker({position: pos});
@@ -174,6 +180,7 @@ function saveEvent() {
 	return false;
 }
 
+// this part was ai generated
 // sends the form to the server with the position found by Google
 // lat and lng are empty when there is none
 function sendEvent(lat, lng) {
@@ -203,7 +210,6 @@ function deleteEvent(i) {
 }
 
 // loads the Google Maps script
-// same as the script tag of the Google example but using the key from above
 var script = document.createElement("script");
 script.src = "https://maps.googleapis.com/maps/api/js?key=" + mapKey;
 document.body.appendChild(script);

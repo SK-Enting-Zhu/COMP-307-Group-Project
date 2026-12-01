@@ -1,9 +1,5 @@
 <?php
 // Yu Fei Dong - 261239680
-// comments under an announcement - for the Feed tab
-// actions: add, edit, delete
-// members and execs can both comment
-// you can only edit or delete your own comment
 require "db.php";
 require "check.php";
 header("Content-Type: application/json");
