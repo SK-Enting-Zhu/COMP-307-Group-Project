@@ -1,7 +1,8 @@
 // Yvan Yin - 261238020
 // changes made by Yu Fei Dong - 261239680
 // took out the contact email (nothing shows it anymore)
-// form of a club - used by Create Club and by Edit club on the About tab
+// tag checkboxes and the Edit club form of the About tab
+// showTagChoices is also used by the interests of the Profile page
 // the browser checks the fields first, the server checks them again (someone could skip the page)
 
 // the tags a club can have - same list as php/club.php and the Create Club page of P2
@@ -21,8 +22,7 @@ function showTagChoices(checked) {
 	document.getElementById("tagChoices").innerHTML = html;
 }
 
-// returns the CGI string of the form, like "name=Chess&tags=Chess%2CGames&..."
-// the tags are sent as one string "tag1,tag2" - the way they are saved in the database
+// the tags are sent as one string "tag1,tag2" the way they are saved in the database
 // returns "" and shows a message if something is missing
 function clubFormData() {
 	var name = document.getElementById("name").value.trim();

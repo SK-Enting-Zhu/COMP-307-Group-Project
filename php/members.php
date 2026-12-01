@@ -2,9 +2,10 @@
 // Yvan Yin - 261238020
 // changes made by Yu Fei Dong - 261239680
 // leave and remove also delete the RSVPs of the user for the events of the club
-// members of a club - for the Members tab and the Join / Leave buttons of the About tab
-// actions: join, leave, list, promote, demote, remove
-// anyone logged in can join, members can leave and see the list
+// members of a club - for the Members tab and the Leave club button of the club header
+// actions: leave, list, promote, demote, remove
+// (joining a club is done by joinclub.php)
+// members can leave and see the list
 // only execs can promote, demote and remove
 // nobody can demote or remove the president
 require "db.php";
@@ -25,19 +26,7 @@ if (!$row) {
 $presidentId = $row["president_id"];
 $role = getRole($conn, $user["id"], $club);
 
-if ($action == "join") {
-	if ($role != "") {
-		stop("You are already a member of this club.");
-	}
-	$today = date("Y-m-d");
-	$stmt = $conn->prepare("INSERT INTO members (club_id, user_id, role, joined) VALUES (?, ?, 'member', ?)");
-	$stmt->bind_param("iis", $club, $user["id"], $today);
-	$stmt->execute();
-	echo json_encode(["ok" => true]);
-	exit;
-}
-
-// everything else is only for people in the club
+// everything is only for people in the club
 if ($role == "") {
 	stop("You are not a member of this club.");
 }

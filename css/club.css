@@ -1,9 +1,6 @@
 /* Yvan Yin - 261238020 */
-/* club header, About tab, Members tab and Create a Club page */
+/* club header, About tab (and its Edit club form) and Members tab */
 
-/* ---------- club header (club.js) ---------- */
-
-/* image on the left then the info then the buttons (same as the wireframe) */
 #clubHeader {
 	display: flex;
 	align-items: flex-start;
@@ -29,7 +26,7 @@
 	overflow-wrap: anywhere;
 }
 
-/* title of the Profile page */
+/* name of the club */
 .clubName {
 	margin: 15px 0 8px 0;
 	font-size: 26px;
@@ -41,7 +38,7 @@
 	font-size: 20px;
 }
 
-/* tag of a club and role of a member - small rounded label */
+/* tag of a club and role of a member small rounded label */
 .tag {
 	display: inline-block;
 	border: 1px solid black;
@@ -55,8 +52,7 @@
 	margin-left: 6px;
 }
 
-/* ---------- About tab ---------- */
-
+/*About tab */
 /* only the description, like the wireframe */
 .about {
 	display: flex;
@@ -69,18 +65,10 @@
 	min-width: 0;
 }
 
-/* ---------- forms (Create a Club and Edit club) ---------- */
-
-/* the edit form of the About tab stays hidden until an exec opens it */
+/* Edit club form of the About tab - hidden until an exec opens it */
 #clubForm {
 	display: none;
 	margin-top: 20px;
-}
-
-/* the Create a Club form is always shown */
-#clubForm.create {
-	display: block;
-	max-width: 600px;
 }
 
 .clubForm label {
@@ -95,21 +83,6 @@
 	margin-bottom: 12px;
 }
 
-/* style.css doesnt have these two kinds of fields */
-.clubForm select, .clubForm input[type=email] {
-	width: 100%;
-	padding: 8px;
-	border: 1px solid #999999;
-	border-radius: 4px;
-	font-family: Arial, sans-serif;
-	font-size: 14px;
-	background-color: white;
-}
-
-.clubForm input[type=email] {
-	margin-bottom: 12px;
-}
-
 /* the tag checkboxes go side by side and wrap to the next line */
 .clubForm .tagChoices label {
 	display: inline-block;
@@ -117,7 +90,7 @@
 	white-space: nowrap;
 }
 
-/* ---------- Members tab ---------- */
+/*Members tab */
 
 #search {
 	margin-bottom: 15px;
@@ -146,7 +119,7 @@
 	overflow-wrap: anywhere;
 }
 
-/* ---------- phone ---------- */
+
 @media (max-width: 600px) {
 	/* the buttons of the club header go under the image and the info */
 	#clubHeader {
@@ -162,8 +135,7 @@
 	.clubButtons button {
 		margin: 0 6px 0 0;
 	}
-	/* the actions go on their own line under the name
-		so the name keeps the whole width (46px = picture 36px + gap 10px) */
+
 	.member {
 		flex-wrap: wrap;
 	}
@@ -177,21 +149,7 @@
 	}
 }
 
-/* ---------- Profile page ---------- */
-
-/* the fieldset is only there to disable the form while it loads, it has no look of its own */
-.clubForm fieldset {
-	border: none;
-	margin: 0;
-	padding: 0;
-	min-width: 0;
-}
-
-.clubForm fieldset .tagChoices {
-	margin-bottom: 12px;
-}
-
-/* ---------- profile circle of the nav bar (About, Members and Profile) ---------- */
+/*  profile circle of the nav bar (About, Members and Profile)*/
 
 /* like the wireframe: white circle with a thin black border and a black letter
 	(style.css makes the nav links grey and bold) */

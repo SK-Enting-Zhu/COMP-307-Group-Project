@@ -3,10 +3,10 @@
 // changes made by Yu Fei Dong - 261239680
 // took out the contact email (nothing shows it anymore)
 // delete is for all the execs now - not only the president
-// a club itself - for the club header, the About tab and the Create Club page
-// actions: info, create, edit, delete
+// a club itself - for the club header and the About tab
+// actions: info, edit, delete
+// (creating a club is done by registerclub.php)
 // anyone logged in can see the info (so they can decide to join)
-// anyone logged in can create a club and becomes its president
 // only execs can edit and delete (the president is an exec too)
 require "db.php";
 require "check.php";
@@ -16,7 +16,7 @@ header("Content-Type: application/json");
 // they are saved in clubs.tags as one string like "Music,Chess,Film" so For You can match them
 $tagNames = ["Anime", "Music", "Reading", "Chess", "Games", "Biology", "Film", "Dance", "Biking", "Hiking", "Coding", "Sport"];
 
-// checks the fields of the create and edit forms
+// checks the fields of the edit form
 // ends the script with a message if something is wrong
 // the tags come as one field like "Music,Chess" and go back as the same kind of string
 function checkFields($tagNames) {
@@ -61,7 +61,7 @@ function tagList($tags) {
 }
 
 // two clubs cant have the same name
-// $id is the club being edited (0 when creating) so it doesnt count itself
+// $id is the club being edited so it doesnt count itself
 function checkName($conn, $name, $id) {
 	$stmt = $conn->prepare("SELECT id FROM clubs WHERE name = ? AND id <> ?");
 	$stmt->bind_param("si", $name, $id);
@@ -75,24 +75,8 @@ $user = getUser($conn);
 $club = intval($_POST["club"] ?? 0);
 $action = $_POST["action"] ?? "";
 
-if ($action == "create") {
-	list($name, $tags, $description) = checkFields($tagNames);
-	checkName($conn, $name, 0);
-	$today = date("Y-m-d");
-	$stmt = $conn->prepare("INSERT INTO clubs (name, description, president_id, tags, founded) VALUES (?, ?, ?, ?, ?)");
-	$stmt->bind_param("ssiss", $name, $description, $user["id"], $tags, $today);
-	$stmt->execute();
-	$id = $conn->insert_id;
-	// the president is also an exec of the club (see README)
-	$stmt = $conn->prepare("INSERT INTO members (club_id, user_id, role, joined) VALUES (?, ?, 'exec', ?)");
-	$stmt->bind_param("iis", $id, $user["id"], $today);
-	$stmt->execute();
-	echo json_encode(["id" => $id]);
-	exit;
-}
-
-// every other action is about an existing club
-$stmt = $conn->prepare("SELECT clubs.id, clubs.name, clubs.description, clubs.tags, clubs.image, clubs.founded, clubs.president_id, users.full_name FROM clubs JOIN users ON clubs.president_id = users.id WHERE clubs.id = ?");
+// every action is about an existing club
+$stmt = $conn->prepare("SELECT clubs.name, clubs.description, clubs.tags, clubs.image, clubs.president_id, users.full_name FROM clubs JOIN users ON clubs.president_id = users.id WHERE clubs.id = ?");
 $stmt->bind_param("i", $club);
 $stmt->execute();
 $row = $stmt->get_result()->fetch_assoc();
@@ -108,26 +92,6 @@ if ($action == "info") {
 	$stmt->bind_param("i", $club);
 	$stmt->execute();
 	$count = $stmt->get_result()->fetch_assoc()["n"];
-	// next 3 events of the club for the Upcoming events box (events table of the Events tab)
-	$events = [];
-	$now = date("Y-m-d H:i:s");
-	$stmt = $conn->prepare("SELECT title, event_time FROM events WHERE club_id = ? AND event_time >= ? ORDER BY event_time LIMIT 3");
-	$stmt->bind_param("is", $club, $now);
-	$stmt->execute();
-	$result = $stmt->get_result();
-	while ($e = $result->fetch_assoc()) {
-		$time = strtotime($e["event_time"]);
-		$events[] = [
-			"title" => htmlspecialchars($e["title"]),
-			"month" => date("M", $time),
-			"day" => date("j", $time),
-			"hour" => date("g:i A", $time)
-		];
-	}
-	$founded = "";
-	if ($row["founded"]) {
-		$founded = date("M j, Y", strtotime($row["founded"]));
-	}
 	echo json_encode([
 		"name" => htmlspecialchars($row["name"]),
 		"description" => htmlspecialchars($row["description"]),
@@ -135,12 +99,10 @@ if ($action == "info") {
 		// file name of the club picture in clubsImage/ (uploaded by Create Club of P2) - "" if none
 		// basename keeps only the file name so the path cant leave the folder
 		"image" => htmlspecialchars(basename($row["image"] ?? "")),
-		"founded" => $founded,
 		"presidentName" => htmlspecialchars($row["full_name"]),
 		"members" => $count,
 		"role" => $role,
 		"president" => $president,
-		"events" => $events,
 		// first letter of the username for the profile circle of the nav bar
 		"me" => htmlspecialchars(substr($user["username"], 0, 1))
 	]);

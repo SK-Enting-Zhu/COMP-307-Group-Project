@@ -1,7 +1,6 @@
 // Yvan Yin - 261238020
 // showHeader builds the header of the wireframe now (no more banner and boxes)
 // leaveClub and openManage are new
-// header of a club page - image, name, tags, president, member count and the Leave club / Manage buttons
 // it goes in the <div id="clubHeader"> of the About, Feed, Events and Members tabs
 // needs common.js first (send and club)
 // texts coming from the server already went through htmlspecialchars
