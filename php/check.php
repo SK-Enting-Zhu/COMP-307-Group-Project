@@ -1,11 +1,11 @@
 <?php
 
-// Enting: made changes and added functions to here. 
+// Enting: made changes and added functions to here:
+// 	findUser(), requireLogin(), checkOrigin().
 
 // login check for the php scripts and the php pages
 // random ticket is saved in users.ticket and in a cookie called "ticket" at login time
 // browser sends cookie with every request
-// the post field "ticket" (old localStorage way) is still accepted while pages switch over
 
 
 /* 
@@ -108,7 +108,7 @@ function checkOrigin() {
 
 	$host = $parts["host"] ?? "";
 	if (isset($parts["port"])) {
-		$host .= ":" .$parts["port"];
+		$host .= ":" . $parts["port"];
 	}
 
 	if ($host != ($_SERVER["HTTP_HOST"] ?? "")) {
@@ -120,9 +120,6 @@ function checkOrigin() {
 function findUser($conn) {
 	checkOrigin();
 	$ticket = trim($_COOKIE["ticket"] ?? "");
-	if ($ticket == "") {
-		$ticket = trim($_POST["ticket"] ?? "");
-	}
 
 	// empty ticket means logged out. should never match any user
 	if ($ticket == "") {
