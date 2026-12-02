@@ -9,7 +9,7 @@ function pfp(u) {
 	return '<span class="pfp">' + u.name.charAt(0) + '</span>';
 }
 
-// explained this once - the same functionality for events.js
+// explaining this once here - the same functionality for events.js
 // called upon load through showHeader, request annoucements.php with the list action
 // it calls the server to build the html of announcements and comments, returned in an array
 // we iterate through that array row by row uring postHTML to build the html of each announcement and its comments

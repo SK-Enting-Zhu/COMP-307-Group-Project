@@ -1,6 +1,5 @@
 -- Yu Fei Dong - 261239680
 -- tables for the Feed and Events tabs of a club page
--- run shared.sql before this one (same database)
 
 CREATE TABLE IF NOT EXISTS announcements (
 	id INT AUTO_INCREMENT PRIMARY KEY,
