@@ -15,7 +15,7 @@ function signUpForm() {
     }
 
 
-    if (fullName == "" || username == "" || email == "" || password == "") {
+    if (fullName == "" || username == "" || email == "" || password == "" || tags.length < 3) {
         showMessage("Please fill in valid credentials. All 4 fields and at least 3 interests are required to proceed.");
         return false;
     }
