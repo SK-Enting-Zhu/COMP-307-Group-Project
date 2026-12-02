@@ -1,3 +1,4 @@
+-- Yu Fei Dong - 261239680 
 -- tables that more than one part of the site use
 -- run this file first then the other .sql files
 -- pick the database before running it

@@ -1,3 +1,4 @@
+// Yu Fei Dong - 261239680 
 // helpers for the pages of a club
 // a club page is opened like feed.html?club=3
 

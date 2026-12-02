@@ -1,10 +1,6 @@
 <?php
 // Yvan Yin - 261238020
-// changes made by Yu Fei Dong - 261239680
-// took out the contact email (nothing shows it anymore)
-// delete is for all the execs now - not only the president
-// a club itself - for the club header and the About tab
-// actions: info, edit, delete
+
 // (creating a club is done by registerclub.php)
 // anyone logged in can see the info (so they can decide to join)
 // only execs can edit and delete (the president is an exec too)

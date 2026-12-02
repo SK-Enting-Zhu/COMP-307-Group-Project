@@ -1,4 +1,5 @@
 <?php
+// Yu Fei Dong - 261239680 
 // database connection
 // every php script that needs the database starts with: require "db.php";
 // then just use $conn

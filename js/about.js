@@ -1,8 +1,4 @@
 // Yvan Yin - 261238020
-// changes made by Yu Fei Dong - 261239680
-// took out the Leave club and Edit club buttons - they are in the header now
-// the edit form opens by itself when coming from Manage (manage=1)
-// took out the contact email, and Delete club is a button of the edit form (deleteClub)
 // About tab of a club page - the description (like the wireframe) and the edit form for execs
 // Leave club and Manage are in the header (club.js)
 // needs common.js, club.js and clubform.js first

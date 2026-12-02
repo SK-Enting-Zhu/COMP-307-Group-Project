@@ -1,10 +1,6 @@
 <?php
 // Yvan Yin - 261238020
-// changes made by Yu Fei Dong - 261239680
-// leave and remove also delete the RSVPs of the user for the events of the club
-// members of a club - for the Members tab and the Leave club button of the club header
-// actions: leave, list, promote, demote, remove
-// (joining a club is done by joinclub.php)
+
 // members can leave and see the list
 // only execs can promote, demote and remove
 // nobody can demote or remove the president

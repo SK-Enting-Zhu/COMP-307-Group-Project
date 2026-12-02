@@ -1,6 +1,4 @@
 // Yvan Yin - 261238020
-// changes made by Yu Fei Dong - 261239680
-// took out the contact email (nothing shows it anymore)
 // tag checkboxes and the Edit club form of the About tab
 // showTagChoices is also used by the interests of the Profile page
 // the browser checks the fields first, the server checks them again (someone could skip the page)
