@@ -1,6 +1,5 @@
 <?php 
 // Stephen Chen 261233356
-// Enting: found a few bugs in testing, moved code from Yvan's club.php to here
 
 require "php/db.php";
 require "php/check.php";
@@ -46,11 +45,10 @@ $username = $row["username"];
 
 //////////////////////////////////////////////////////////////
 
-// code from club.php slightly changed. 
+// Enting: found a few bugs in testing, added some changes
+
 // These are the tests to ensure valid club creations
 
-// the tags a club can have - same list as the Create Club page of P2 (createclub.php)
-// they are saved in clubs.tags as one string like "Music,Chess,Film" so For You can match them
 $tagNames = ["Anime", "Music", "Reading", "Chess", "Games", "Biology", "Film", "Dance", "Biking", "Hiking", "Coding", "Sport"];
 
 // two clubs cant have the same name
@@ -64,8 +62,6 @@ function checkName($conn, $clubName, $id) {
         exit();
 	}
 }
-
-
 
 // $clubName = $_POST["clubName"] ?? "";
 // $clubDesc = $_POST["clubDesc"] ?? "";
@@ -98,7 +94,6 @@ if (strlen($clubName) > 100 || strlen($clubDesc) > 2000) {
     exit();
 }
 
-
 //////////////////////////////////////////////////////////////
 
 $fileName = $_FILES["clubImage"]["name"] ?? "";
@@ -112,11 +107,6 @@ if ($clubName === "" || $clubDesc === "" || $fileName === "" || empty($tagsArray
 
 // Convert tagsArray to a string
 $tags = implode(",", $tagsArray);
-// we check if upload worked as uploaded file can be bigger than allowed by socs server
-if ($_FILES["clubImage"]["error"] !== UPLOAD_ERR_OK) {
-    header("Location: createclub.php?error=upload_failed");
-    exit();
-}
 
 // Check if file size is respected
 if ($fileSize > $maxSize) {
@@ -138,8 +128,6 @@ if (!move_uploaded_file($_FILES['clubImage']['tmp_name'], $destPath)) {
     exit();
 }
 
-// $stmt = $conn->prepare("INSERT INTO clubs (name, $clubDesc, tags, image, president_id) VALUES (?, ?, ?, ?, ?)");
-// $stmt->bind_param("ssssi", $clubName, $clubDesc, $tags, $newFileName, $userId);
 $stmt = $conn->prepare("INSERT INTO clubs (name, description, tags, image, president_id, founded) VALUES (?, ?, ?, ?, ?, ?)");
 $stmt->bind_param("ssssis", $clubName, $clubDesc, $tags, $newFileName, $userId, $today);
 $stmt->execute();

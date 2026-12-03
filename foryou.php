@@ -200,7 +200,8 @@ usort($recommendedClubs, function($a, $b) {
             let currentClubId = <?php echo (count($recommendedClubs) !== 0) ? $recommendedClubs[0]["id"] : "null"; ?>;
 
             ////////////////////////////////////////////////////////////////////////////////////////////////
-            
+
+            // Enting:
             // turns text into safe HTML so club descriptions aren't accidentally ran.
             function escapeHTML(text) {
                 const box = document.createElement("div");
@@ -265,7 +266,7 @@ usort($recommendedClubs, function($a, $b) {
             document.querySelector(".passButton").addEventListener("click", showNextClub);
 
             // Join button
-            document.querySelector(".joinButton").addEventListener('click', () => {
+            document.querySelector(".joinButton").addEventListener("click", () => {
                 if (currentClubId !== null) {
                     const xhr = new XMLHttpRequest();
                     xhr.open("POST", "joinclub.php", true);

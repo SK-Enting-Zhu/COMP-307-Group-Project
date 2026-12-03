@@ -67,10 +67,6 @@ else if ($error === "too_long") {
 else if ($error === "name_taken") {
     $errorMessage = "There is already a club with this name.";
 }
-else if ($error === "upload_failed") {
-    $errorMessage = "Your image could not be uploaded. Please try again.";
-}
-
 
 ?>
 
